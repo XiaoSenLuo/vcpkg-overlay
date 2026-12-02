@@ -1,0 +1,196 @@
+{
+  "name": "picolibc",
+  "version": "1.8.12",
+  "port-version": 0,
+  "description": "A C library designed for embedded 32-bit systems with limited memory",
+  "homepage": "https://picolibc.org",
+  "license": "BSD-3-Clause",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "vcpkg-tool-meson",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "assert-verbose",
+    "fast-strcmp",
+    "initfini-array",
+    "io-c99-formats",
+    "multilib",
+    "newlib-global-errno",
+    "picocrt",
+    "picocrt-lib",
+    "printf-aliases",
+    "printf-small-ultoa",
+    "semihost",
+    "single-thread"
+  ],
+  "features": {
+    "assert-verbose": {
+      "description": "Make assert() report file, line and expression"
+    },
+    "atomic-ungetc": {
+      "description": "Make fgetc/ungetc re-entrant using atomics"
+    },
+    "crt-runtime-size": {
+      "description": "Compute crt memory space sizes at runtime"
+    },
+    "enable-malloc": {
+      "description": "Provide the malloc family of functions based on sbrk"
+    },
+    "fast-bufio": {
+      "description": "Enable some faster buffered I/O operations"
+    },
+    "fast-strcmp": {
+      "description": "Always optimize strcmp for performance"
+    },
+    "fstat-bufsiz": {
+      "description": "Use fstat to detect optimum buffer sizes for stdio"
+    },
+    "have-fcntl": {
+      "description": "The system provides the fcntl function"
+    },
+    "initfini": {
+      "description": "Support the _init() and _fini() functions (alternative to the initfini-array feature)"
+    },
+    "initfini-array": {
+      "description": "Run constructors and destructors from .init_array/.fini_array sections"
+    },
+    "io-c99-formats": {
+      "description": "Enable C99 support in printf/scanf"
+    },
+    "io-float-exact": {
+      "description": "Use float/string conversion code which supports round-tripping"
+    },
+    "io-long-double": {
+      "description": "Enable long double support in printf/scanf"
+    },
+    "io-long-long": {
+      "description": "Enable long long support in the integer printf/scanf"
+    },
+    "io-pos-args": {
+      "description": "Enable positional argument support in the printf family"
+    },
+    "io-percent-b": {
+      "description": "Support the %b/%B formats in printf and scanf"
+    },
+    "io-wchar": {
+      "description": "Enable wide character support in printf/scanf (requires multi-byte support)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "mb-capable"
+          ]
+        }
+      ]
+    },
+    "malloc-clear-freed": {
+      "description": "Erase memory on free/realloc (only effective with the enable-malloc feature)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "enable-malloc"
+          ]
+        }
+      ]
+    },
+    "malloc-error-abort": {
+      "description": "Abort when malloc usage errors are detected (only effective with the enable-malloc feature)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "enable-malloc"
+          ]
+        }
+      ]
+    },
+    "mb-capable": {
+      "description": "Enable multibyte support for UTF-8"
+    },
+    "mb-extended-charsets": {
+      "description": "Enable additional UCS, ISO-8859, JIS and Windows charsets (requires multi-byte support)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "mb-capable"
+          ]
+        }
+      ]
+    },
+    "minimal-io-long-long": {
+      "description": "Enable long long support in the minimal printf/scanf"
+    },
+    "multilib": {
+      "description": "Build one library for every multilib configuration of the compiler"
+    },
+    "newlib-global-errno": {
+      "description": "Use a single global errno variable"
+    },
+    "picocrt": {
+      "description": "Build the crt0 startup code"
+    },
+    "picocrt-enable-mmu": {
+      "description": "Enable the memory management unit in the picocrt startup (A-profile cores only; requires the picocrt feature)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "picocrt"
+          ]
+        }
+      ]
+    },
+    "picocrt-lib": {
+      "description": "Also provide the crt0 variants as libcrt0 libraries (requires the picocrt feature)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "picocrt"
+          ]
+        }
+      ]
+    },
+    "posix-console": {
+      "description": "Use POSIX I/O for stdin/stdout/stderr (incompatible with the semihost feature)"
+    },
+    "printf-aliases": {
+      "description": "Allow link-time printf aliases"
+    },
+    "printf-percent-n": {
+      "description": "Support %n in printf format strings"
+    },
+    "printf-small-ultoa": {
+      "description": "Avoid software division in decimal conversions"
+    },
+    "semihost": {
+      "description": "Build the semihosting OS interface library libsemihost"
+    },
+    "single-thread": {
+      "description": "Disable support for multiple threads"
+    },
+    "stdio-exit-flush": {
+      "description": "Flush all runtime allocated bufio files at exit and on fflush(NULL)"
+    },
+    "stdio-locking": {
+      "description": "Perform POSIX-conforming file locking for all stdio operations (silently ignored when the single-thread feature is set)"
+    },
+    "thread-local-storage-api": {
+      "description": "Provide TLS helper functions when thread-local-storage is available"
+    },
+    "want-math-errno": {
+      "description": "Set errno in math functions according to the C standard"
+    }
+  }
+}
