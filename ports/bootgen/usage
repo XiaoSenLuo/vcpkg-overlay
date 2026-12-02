@@ -1,0 +1,8 @@
+bootgen provides the `bootgen` command line tool:
+
+    find_program(BOOTGEN_EXECUTABLE bootgen REQUIRED)
+
+It is a host tool: list it as a "host" dependency so that it is built for the
+host triplet whatever the target triplet is. Its linkage follows that triplet,
+from a single statically linked exe to an exe that loads the OpenSSL shared
+libraries (placed next to it on Windows, found through the rpath on Linux).

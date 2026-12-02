@@ -1,0 +1,20 @@
+{
+  "name": "bootgen",
+  "version": "2025.2",
+  "port-version": 0,
+  "description": "AMD/Xilinx boot image generator (BIN/MCS) for Zynq-7000, Zynq UltraScale+ MPSoC, Versal and Spartan UltraScale+ SoC devices",
+  "homepage": "https://github.com/Xilinx/bootgen",
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "supports": "native",
+  "dependencies": [
+    "openssl",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
