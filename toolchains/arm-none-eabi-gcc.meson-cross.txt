@@ -1,0 +1,6 @@
+# Additions to the cross file that vcpkg generates for arm-none-eabi-gcc.cmake.
+[properties]
+needs_exe_wrapper = true
+# Nothing can be linked against a C library before picolibc is built, so meson
+# must not sanity-check the compiler by linking a test program.
+skip_sanity_check = true
