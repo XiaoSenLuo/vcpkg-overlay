@@ -1,0 +1,16 @@
+{
+  "name": "st-hal-f4",
+  "version": "1.8.6",
+  "port-version": 0,
+  "description": "ST STM32F4 Series HAL Drivers: peripheral abstraction layer sources and headers",
+  "homepage": "https://github.com/STMicroelectronics/stm32f4xx_hal_driver",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-st-f4",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ]
+}
