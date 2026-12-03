@@ -25,34 +25,20 @@ vcpkg_from_github(
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        stm32g030xx
-        Z_STM32G030xx
-        stm32g031xx
-        Z_STM32G031xx
-        stm32g041xx
-        Z_STM32G041xx
-        stm32g050xx
-        Z_STM32G050xx
-        stm32g051xx
-        Z_STM32G051xx
-        stm32g061xx
-        Z_STM32G061xx
-        stm32g070xx
-        Z_STM32G070xx
-        stm32g071xx
-        Z_STM32G071xx
-        stm32g081xx
-        Z_STM32G081xx
-        stm32g0b0xx
-        Z_STM32G0B0xx
-        stm32g0b1xx
-        Z_STM32G0B1xx
-        stm32g0c1xx
-        Z_STM32G0C1xx
-        with-startup
-        Z_WITH_STARTUP
-        with-system
-        Z_WITH_SYSTEM
+        stm32g030xx Z_STM32G030xx
+        stm32g031xx Z_STM32G031xx
+        stm32g041xx Z_STM32G041xx
+        stm32g050xx Z_STM32G050xx
+        stm32g051xx Z_STM32G051xx
+        stm32g061xx Z_STM32G061xx
+        stm32g070xx Z_STM32G070xx
+        stm32g071xx Z_STM32G071xx
+        stm32g081xx Z_STM32G081xx
+        stm32g0b0xx Z_STM32G0B0xx
+        stm32g0b1xx Z_STM32G0B1xx
+        stm32g0c1xx Z_STM32G0C1xx
+        with-startup Z_WITH_STARTUP
+        with-system Z_WITH_SYSTEM
 )
 
 # -D<MACRO> flags for the exported unofficial::st::cmsis::g0 target; CMSIS_ST_G0_SERIES

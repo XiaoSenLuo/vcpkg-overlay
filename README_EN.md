@@ -50,7 +50,9 @@ triplets/community/
 └── arm-neon-baremetal.cmake    arm-none-eabi bare-metal triplet (chains
                                 arm-none-eabi-gcc.cmake)
 scripts/
-└── generateRustSha.py          Maintenance tool for Rust distribution SHA512 hashes
+├── generateRustSha.py          Maintenance tool for Rust distribution SHA512 hashes
+└── gersemi-extension.py        gersemi extension: one feature/switch pair per
+                                line in vcpkg_check_features FEATURES
 tmp/                            Tests (see "Tests" below)
 deploy-overlay.sh               Deploy script (Linux / macOS, bash)
 deploy-overlay.bat              Deploy script (Windows, cmd)

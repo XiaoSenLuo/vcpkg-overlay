@@ -48,82 +48,44 @@ set(MESON "${PYTHON3}" -I "${MESON_SOURCE_DIR}/meson-1.9.1/meson.py")
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        assert-verbose
-        assert-verbose
-        atomic-ungetc
-        atomic-ungetc
-        crt-runtime-size
-        crt-runtime-size
-        enable-malloc
-        enable-malloc
-        fast-bufio
-        fast-bufio
-        fast-strcmp
-        fast-strcmp
-        fstat-bufsiz
-        fstat-bufsiz
-        have-fcntl
-        have-fcntl
-        initfini
-        initfini
-        initfini-array
-        initfini-array
-        io-c99-formats
-        io-c99-formats
-        io-float-exact
-        io-float-exact
-        io-long-double
-        io-long-double
-        io-long-long
-        io-long-long
-        io-pos-args
-        io-pos-args
-        io-percent-b
-        io-percent-b
-        io-wchar
-        io-wchar
-        libdl
-        libdl
-        malloc-clear-freed
-        malloc-clear-freed
-        malloc-error-abort
-        malloc-error-abort
-        mb-capable
-        mb-capable
-        mb-extended-charsets
-        mb-extended-charsets
-        minimal-io-long-long
-        minimal-io-long-long
-        multilib
-        multilib
-        newlib-global-errno
-        newlib-global-errno
-        picocrt
-        picocrt
-        picocrt-enable-mmu
-        picocrt-enable-mmu
-        picocrt-lib
-        picocrt-lib
-        posix-console
-        posix-console
-        printf-aliases
-        printf-aliases
-        printf-percent-n
-        printf-percent-n
-        printf-small-ultoa
-        printf-small-ultoa
-        semihost
-        semihost
-        single-thread
-        single-thread
-        stdio-exit-flush
-        stdio-exit-flush
-        stdio-locking
-        stdio-locking
-        thread-local-storage-api
-        thread-local-storage-api
-        want-math-errno
-        want-math-errno
+        assert-verbose assert-verbose
+        atomic-ungetc atomic-ungetc
+        crt-runtime-size crt-runtime-size
+        enable-malloc enable-malloc
+        fast-bufio fast-bufio
+        fast-strcmp fast-strcmp
+        fstat-bufsiz fstat-bufsiz
+        have-fcntl have-fcntl
+        initfini initfini
+        initfini-array initfini-array
+        io-c99-formats io-c99-formats
+        io-float-exact io-float-exact
+        io-long-double io-long-double
+        io-long-long io-long-long
+        io-pos-args io-pos-args
+        io-percent-b io-percent-b
+        io-wchar io-wchar
+        libdl libdl
+        malloc-clear-freed malloc-clear-freed
+        malloc-error-abort malloc-error-abort
+        mb-capable mb-capable
+        mb-extended-charsets mb-extended-charsets
+        minimal-io-long-long minimal-io-long-long
+        multilib multilib
+        newlib-global-errno newlib-global-errno
+        picocrt picocrt
+        picocrt-enable-mmu picocrt-enable-mmu
+        picocrt-lib picocrt-lib
+        posix-console posix-console
+        printf-aliases printf-aliases
+        printf-percent-n printf-percent-n
+        printf-small-ultoa printf-small-ultoa
+        semihost semihost
+        single-thread single-thread
+        stdio-exit-flush stdio-exit-flush
+        stdio-locking stdio-locking
+        thread-local-storage-api thread-local-storage-api
+        want-math-errno want-math-errno
 )
 # vcpkg_check_features emits ON/OFF, but meson only accepts true/false
 string(REPLACE "=ON" "=true" FEATURE_OPTIONS "${FEATURE_OPTIONS}")

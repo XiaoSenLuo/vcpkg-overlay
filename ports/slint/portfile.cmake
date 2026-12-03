@@ -28,12 +28,9 @@ vcpkg_cargo_setup()
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        software
-        SLINT_FEATURE_RENDERER_SOFTWARE
-        femtovg
-        SLINT_FEATURE_RENDERER_FEMTOVG
-        skia
-        SLINT_FEATURE_RENDERER_SKIA
+        software SLINT_FEATURE_RENDERER_SOFTWARE
+        femtovg SLINT_FEATURE_RENDERER_FEMTOVG
+        skia SLINT_FEATURE_RENDERER_SKIA
 )
 
 vcpkg_cmake_configure(

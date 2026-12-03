@@ -25,56 +25,31 @@ vcpkg_from_github(
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        stm32f401xc
-        Z_STM32F401xC
-        stm32f401xe
-        Z_STM32F401xE
-        stm32f405xx
-        Z_STM32F405xx
-        stm32f407xx
-        Z_STM32F407xx
-        stm32f410cx
-        Z_STM32F410Cx
-        stm32f410rx
-        Z_STM32F410Rx
-        stm32f410tx
-        Z_STM32F410Tx
-        stm32f411xe
-        Z_STM32F411xE
-        stm32f412cx
-        Z_STM32F412Cx
-        stm32f412rx
-        Z_STM32F412Rx
-        stm32f412vx
-        Z_STM32F412Vx
-        stm32f412zx
-        Z_STM32F412Zx
-        stm32f413xx
-        Z_STM32F413xx
-        stm32f415xx
-        Z_STM32F415xx
-        stm32f417xx
-        Z_STM32F417xx
-        stm32f423xx
-        Z_STM32F423xx
-        stm32f427xx
-        Z_STM32F427xx
-        stm32f429xx
-        Z_STM32F429xx
-        stm32f437xx
-        Z_STM32F437xx
-        stm32f439xx
-        Z_STM32F439xx
-        stm32f446xx
-        Z_STM32F446xx
-        stm32f469xx
-        Z_STM32F469xx
-        stm32f479xx
-        Z_STM32F479xx
-        with-startup
-        Z_WITH_STARTUP
-        with-system
-        Z_WITH_SYSTEM
+        stm32f401xc Z_STM32F401xC
+        stm32f401xe Z_STM32F401xE
+        stm32f405xx Z_STM32F405xx
+        stm32f407xx Z_STM32F407xx
+        stm32f410cx Z_STM32F410Cx
+        stm32f410rx Z_STM32F410Rx
+        stm32f410tx Z_STM32F410Tx
+        stm32f411xe Z_STM32F411xE
+        stm32f412cx Z_STM32F412Cx
+        stm32f412rx Z_STM32F412Rx
+        stm32f412vx Z_STM32F412Vx
+        stm32f412zx Z_STM32F412Zx
+        stm32f413xx Z_STM32F413xx
+        stm32f415xx Z_STM32F415xx
+        stm32f417xx Z_STM32F417xx
+        stm32f423xx Z_STM32F423xx
+        stm32f427xx Z_STM32F427xx
+        stm32f429xx Z_STM32F429xx
+        stm32f437xx Z_STM32F437xx
+        stm32f439xx Z_STM32F439xx
+        stm32f446xx Z_STM32F446xx
+        stm32f469xx Z_STM32F469xx
+        stm32f479xx Z_STM32F479xx
+        with-startup Z_WITH_STARTUP
+        with-system Z_WITH_SYSTEM
 )
 
 # -D<MACRO> flags for the exported unofficial::st::cmsis::f4 target; CMSIS_ST_F4_SERIES

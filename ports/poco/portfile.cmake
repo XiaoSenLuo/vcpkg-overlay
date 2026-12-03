@@ -25,58 +25,32 @@ string(COMPARE EQUAL "${VCPKG_CRT_LINKAGE}" "static" POCO_MT)
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        crypto
-        ENABLE_CRYPTO
-        netssl
-        ENABLE_NETSSL
-        pdf
-        ENABLE_PDF
-        postgresql
-        ENABLE_DATA_POSTGRESQL
-        encodings
-        ENABLE_ENCODINGS
-        encodings-compiler
-        ENABLE_ENCODINGS_COMPILER
-        xml
-        ENABLE_XML
-        json
-        ENABLE_JSON
-        mongodb
-        ENABLE_MONGODB
-        redis
-        ENABLE_REDIS
-        prometheus
-        ENABLE_PROMETHEUS
-        util
-        ENABLE_UTIL
-        net
-        ENABLE_NET
-        zip
-        ENABLE_ZIP
-        pocodoc
-        ENABLE_POCODOC
-        pagecompiler
-        ENABLE_PAGECOMPILER
-        pagecompiler-file2page
-        ENABLE_PAGECOMPILER_FILE2PAGE
-        jwt
-        ENABLE_JWT
-        data
-        ENABLE_DATA
-        sqlite
-        ENABLE_DATA_SQLITE
-        odbc
-        ENABLE_DATA_ODBC
-        activerecord
-        ENABLE_ACTIVERECORD
-        activerecord-compiler
-        ENABLE_ACTIVERECORD_COMPILER
-        sevenzip
-        ENABLE_SEVENZIP
-        cpp-parser
-        ENABLE_CPPPARSER
-        trace
-        ENABLE_TRACE
+        crypto ENABLE_CRYPTO
+        netssl ENABLE_NETSSL
+        pdf ENABLE_PDF
+        postgresql ENABLE_DATA_POSTGRESQL
+        encodings ENABLE_ENCODINGS
+        encodings-compiler ENABLE_ENCODINGS_COMPILER
+        xml ENABLE_XML
+        json ENABLE_JSON
+        mongodb ENABLE_MONGODB
+        redis ENABLE_REDIS
+        prometheus ENABLE_PROMETHEUS
+        util ENABLE_UTIL
+        net ENABLE_NET
+        zip ENABLE_ZIP
+        pocodoc ENABLE_POCODOC
+        pagecompiler ENABLE_PAGECOMPILER
+        pagecompiler-file2page ENABLE_PAGECOMPILER_FILE2PAGE
+        jwt ENABLE_JWT
+        data ENABLE_DATA
+        sqlite ENABLE_DATA_SQLITE
+        odbc ENABLE_DATA_ODBC
+        activerecord ENABLE_ACTIVERECORD
+        activerecord-compiler ENABLE_ACTIVERECORD_COMPILER
+        sevenzip ENABLE_SEVENZIP
+        cpp-parser ENABLE_CPPPARSER
+        trace ENABLE_TRACE
 )
 
 # POCO_ENABLE_NETSSL_WIN:

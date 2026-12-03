@@ -43,7 +43,9 @@ triplets/community/
 └── arm-neon-baremetal.cmake    arm-none-eabi 裸机 triplet（链式加载
                                 arm-none-eabi-gcc.cmake）
 scripts/
-└── generateRustSha.py          生成 Rust 官方分发档 SHA512 的维护工具
+├── generateRustSha.py          生成 Rust 官方分发档 SHA512 的维护工具
+└── gersemi-extension.py        gersemi 扩展：vcpkg_check_features 的
+                                FEATURES 按 feature/switch 一对一行
 tmp/                            测试（见下文"测试"）
 deploy-overlay.sh               部署脚本（Linux / macOS，bash）
 deploy-overlay.bat              部署脚本（Windows，cmd）
