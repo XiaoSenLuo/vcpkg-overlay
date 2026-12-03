@@ -8,15 +8,15 @@ series with a cmsis-st-f4 feature in the consumer manifest:
     ]
 
     find_package(st-hal-f4 CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE HAL::STM32F407XX)
+    target_link_libraries(app PRIVATE unofficial::st::hal::f4)
 
 The series feature supplies the series macro (STM32F407xx) through
-CMSIS::STM32F4 — no manual definition is needed.
+unofficial::st::cmsis::f4 — no manual definition is needed.
 
 Applications must:
   * provide "stm32f4xx_hal_conf.h" — the STM32CubeMX-generated configuration
     or an edited copy of the bundled template; put its directory on the
-    include path ahead of HAL::STM32F407XX's include directory
+    include path ahead of unofficial::st::hal::f4's include directory
   * the bundled static library is built against the placeholder (all modules
     enabled); for a tuned build, compile the HAL sources yourself with your
     configuration

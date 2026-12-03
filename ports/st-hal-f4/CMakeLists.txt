@@ -1,6 +1,6 @@
 # stm32f4xx_hal_driver has no upstream build system; this file builds the HAL
 # sources into a static library. The series macro (STM32F407xx etc.) comes
-# from CMSIS::STM32F4's interface compile definitions (cmsis-st-f4 feature),
+# from unofficial::st::cmsis::f4's interface compile definitions (cmsis-st-f4 feature),
 # together with the CMSIS device/core include paths. stm32f4xx_hal_conf.h is
 # provided by the application (build placeholder delegates to the template).
 
@@ -17,7 +17,7 @@ set(ST_HAL_CPU "" CACHE STRING "Target core (from ARM_NONE_EABI_CPU)")
 set(ST_HAL_FPU "" CACHE STRING "Floating-point unit (from ARM_NONE_EABI_FPU)")
 set(ST_HAL_FLOAT_ABI "" CACHE STRING "Floating-point ABI (from ARM_NONE_EABI_FLOAT_ABI)")
 
-# one HAL library per series selected on cmsis-st-f4; CMSIS::STM32F4 carries
+# one HAL library per series selected on cmsis-st-f4; unofficial::st::cmsis::f4 carries
 # the series macro (-DSTM32F407xx) and the device/CMSIS include paths
 if(NOT CMSIS_ST_F4_SERIES)
     message(
@@ -36,7 +36,7 @@ foreach(_series IN LISTS CMSIS_ST_F4_SERIES)
         stm32f4-hal-${_series}
         PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/Inc"
     )
-    target_link_libraries(stm32f4-hal-${_series} PRIVATE CMSIS::STM32F4)
+    target_link_libraries(stm32f4-hal-${_series} PRIVATE unofficial::st::cmsis::f4)
     # Thumb on the selected core, with the floating-point ABI the consumer
     # chose (the CMSIS compiler layer dispatches on the architecture and the
     # float-ABI tags must match the consumer's objects)
