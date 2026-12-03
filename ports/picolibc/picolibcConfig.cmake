@@ -1,4 +1,4 @@
-# picolibc consumer package: provides picolibc::picolibc, an interface target
+# picolibc consumer package: provides unofficial::picolibc, an interface target
 # carrying the compiler and linker flags that replace the C library bundled
 # with the arm-none-eabi toolchain (newlib).
 
@@ -24,13 +24,13 @@ if(NOT _picolibc_gcc_include_result EQUAL 0 OR "${_picolibc_gcc_include}" STREQU
     message(FATAL_ERROR "picolibc: could not query the arm-none-eabi-gcc include directory")
 endif()
 
-if(NOT TARGET picolibc::picolibc)
-    add_library(picolibc::picolibc INTERFACE IMPORTED)
+if(NOT TARGET unofficial::picolibc)
+    add_library(unofficial::picolibc INTERFACE IMPORTED)
     # -nostdinc drops every default include directory, the toolchain's newlib
     # headers among them. The specs file adds picolibc's own headers back; the
     # GCC headers that -nostdinc removed along with newlib are re-added by hand.
     target_compile_options(
-        picolibc::picolibc
+        unofficial::picolibc
         INTERFACE
             "-nostdinc"
             "-isystem"
@@ -40,7 +40,7 @@ if(NOT TARGET picolibc::picolibc)
             "--sysroot=${PICOLIBC_PREFIX}"
     )
     target_link_options(
-        picolibc::picolibc
+        unofficial::picolibc
         INTERFACE
             "--specs=${PICOLIBC_PREFIX}/lib/picolibc.specs"
             "--picolibc-prefix=${PICOLIBC_PREFIX}"
@@ -53,7 +53,7 @@ if(NOT TARGET picolibc::picolibc)
     # no OS interface are linked: real SDKs provide both (their own CRT and a
     # minimal POSIX/OS API on top of it). Applications without an SDK can link
     # picolibc's own crt0 and semihost libraries themselves (see usage).
-    target_link_libraries(picolibc::picolibc INTERFACE "-lc" "-lm" "-lgcc")
+    target_link_libraries(unofficial::picolibc INTERFACE "-lc" "-lm" "-lgcc")
 endif()
 
 unset(_picolibc_gcc_include)

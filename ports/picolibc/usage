@@ -1,9 +1,9 @@
-picolibc provides the CMake target picolibc::picolibc, an interface library
+picolibc provides the CMake target unofficial::picolibc, an interface library
 carrying the compiler and linker flags that replace the C library bundled with
 the toolchain (newlib for arm-none-eabi-gcc):
 
     find_package(picolibc CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE picolibc::picolibc)
+    target_link_libraries(app PRIVATE unofficial::picolibc)
 
 The default feature set targets single-threaded Cortex-M0/M-profile bare-metal
 applications: no MMU setup (picocrt-enable-mmu off), global errno without TLS
