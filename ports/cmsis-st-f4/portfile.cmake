@@ -2,10 +2,10 @@
 # CMSIS device headers and the system/startup template sources with its own
 # CMakeLists.txt. The series feature selected in the manifest (stm32f407xx
 # etc.) becomes an INTERFACE compile definition (-DSTM32F407xx) on the
-# CMSIS::STM32F4 target, which is picked up by the HAL library build
+# unofficial::st::cmsis::f4 target, which is picked up by the HAL library build
 # (st-hal-f4) and by applications. The optional with-system / with-startup
 # features compile the selected series' templates into one static library
-# (libcmsis-st-f4.a), which CMSIS::STM32F4 then exports in place of the
+# (libcmsis-st-f4.a), which unofficial::st::cmsis::f4 then exports in place of the
 # header-only interface.
 
 vcpkg_from_github(
@@ -77,7 +77,7 @@ vcpkg_check_features(
         Z_WITH_SYSTEM
 )
 
-# -D<MACRO> flags for the exported CMSIS::STM32F4 target; CMSIS_ST_F4_SERIES
+# -D<MACRO> flags for the exported unofficial::st::cmsis::f4 target; CMSIS_ST_F4_SERIES
 # (lowercase entries, = the feature names) drives st-hal-f4's per-series build
 set(Z_ST_F4_MACROS
     STM32F401xC

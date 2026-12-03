@@ -84,7 +84,7 @@
       "description": "STM32F479xx devices"
     },
     "with-startup": {
-      "description": "Compile the selected series' startup file(s) into static libraries (CMSIS::Startup<MACRO>)"
+      "description": "Compile the selected series' startup file(s) into static libraries (unofficial::st::cmsis::f4)"
     },
     "with-system": {
       "description": "Compile system_stm32f4xx.c into a static library (CMSIS::System)"

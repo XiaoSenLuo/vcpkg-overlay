@@ -1,4 +1,4 @@
-# cmsis-st-f4 consumer package: provides CMSIS::STM32F4, an interface target
+# cmsis-st-f4 consumer package: provides unofficial::st::cmsis::f4, an interface target
 # for the STM32F4 CMSIS device headers, and exposes the installed template
 # sources (system/startup) via CMSIS_STM32F4_SRC_DIR.
 
@@ -17,18 +17,21 @@ find_dependency(cmsis-6 CONFIG)
 
 # with-system / with-startup features: the single compiled cmsis-st-f4
 # library (startup and/or system objects of the selected series)
-if(EXISTS "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a" AND NOT TARGET CMSIS::STM32F4)
-    add_library(CMSIS::STM32F4 STATIC IMPORTED)
-    set_target_properties(CMSIS::STM32F4 PROPERTIES IMPORTED_LOCATION "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a")
-    target_include_directories(CMSIS::STM32F4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
-    target_compile_definitions(CMSIS::STM32F4 INTERFACE @SERIES_DEFINES@)
-    target_link_libraries(CMSIS::STM32F4 INTERFACE CMSIS::Core)
+if(EXISTS "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a" AND NOT TARGET unofficial::st::cmsis::f4)
+    add_library(unofficial::st::cmsis::f4 STATIC IMPORTED)
+    set_target_properties(
+        unofficial::st::cmsis::f4
+        PROPERTIES IMPORTED_LOCATION "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a"
+    )
+    target_include_directories(unofficial::st::cmsis::f4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
+    target_compile_definitions(unofficial::st::cmsis::f4 INTERFACE @SERIES_DEFINES@)
+    target_link_libraries(unofficial::st::cmsis::f4 INTERFACE unofficial::cmsis-6::core)
 else()
-    if(NOT TARGET CMSIS::STM32F4)
-        add_library(CMSIS::STM32F4 INTERFACE IMPORTED)
-        target_include_directories(CMSIS::STM32F4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
-        target_link_libraries(CMSIS::STM32F4 INTERFACE CMSIS::Core)
-        target_compile_definitions(CMSIS::STM32F4 INTERFACE @SERIES_DEFINES@)
+    if(NOT TARGET unofficial::st::cmsis::f4)
+        add_library(unofficial::st::cmsis::f4 INTERFACE IMPORTED)
+        target_include_directories(unofficial::st::cmsis::f4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
+        target_link_libraries(unofficial::st::cmsis::f4 INTERFACE unofficial::cmsis-6::core)
+        target_compile_definitions(unofficial::st::cmsis::f4 INTERFACE @SERIES_DEFINES@)
     endif()
 endif()
 

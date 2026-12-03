@@ -47,7 +47,7 @@ if(_st_cmsis_lib_srcs)
     endif()
     add_library(cmsis-st-f4 STATIC ${_st_cmsis_lib_srcs})
     target_include_directories(cmsis-st-f4 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Include")
-    target_link_libraries(cmsis-st-f4 PUBLIC CMSIS::Core)
+    target_link_libraries(cmsis-st-f4 PUBLIC unofficial::cmsis-6::core)
     target_compile_definitions(cmsis-st-f4 PRIVATE ${CMSIS_ST_SERIES_DEFINES})
 
     target_compile_options(cmsis-st-f4 PRIVATE ${_st_cmsis_cpu_flags} "-mthumb")

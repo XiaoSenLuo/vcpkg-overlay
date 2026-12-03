@@ -2,12 +2,12 @@ cmsis-st-f4 provides the STM32F4 CMSIS device headers and the system/startup
 template sources:
 
     find_package(cmsis-st-f4 CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE CMSIS::STM32F4)
+    target_link_libraries(app PRIVATE unofficial::st::cmsis::f4)
 
 Applications must define a series macro (e.g. STM32F407xx) and include
 "stm32f407xx.h" (which pulls in core_cm4.h from the cmsis-6 port). Select
 the series with the matching port feature (stm32f407xx, stm32f446xx, ...)
-— it is forwarded as a compile definition on CMSIS::STM32F4 to the HAL
+— it is forwarded as a compile definition on unofficial::st::cmsis::f4 to the HAL
 library build (st-hal-f4) and to applications.
 
 Two optional features (both off by default) compile the templates into a
@@ -17,12 +17,12 @@ series feature:
     "features": [ "stm32f407xx", "with-startup", "with-system" ]
 
     find_package(cmsis-st-f4 CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE CMSIS::STM32F4)
+    target_link_libraries(app PRIVATE unofficial::st::cmsis::f4)
 
-With the features selected, CMSIS::STM32F4 itself is the compiled library:
+With the features selected, unofficial::st::cmsis::f4 itself is the compiled library:
 it contains the selected series' startup object (with-startup) and
 system_stm32f4xx.c (with-system), carries the series macro definition and
-links CMSIS::Core. Without them it stays a header-only interface target and
+links unofficial::cmsis-6::core. Without them it stays a header-only interface target and
 the template sources are shipped under <prefix>/src.
 
 Nothing references the startup object by default, so force it into the link
