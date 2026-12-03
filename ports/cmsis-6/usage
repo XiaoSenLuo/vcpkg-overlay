@@ -1,0 +1,25 @@
+cmsis-6 provides CMSIS-Core headers and the GIC IRQ controller static library:
+
+    find_package(cmsis-6 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE CMSIS::Core)
+
+CMSIS::Core carries the include directory with the core headers from all
+profiles (core_cm0.h, core_cm3.h, core_cm4.h, core_ca9.h, ..., compiler
+layers cmsis_gcc*.h, and the a-profile irq_ctrl.h/gicv2.h/l1_cache.h).
+Applications select their core by including the matching device header,
+for example #include "core_cm4.h", or by defining CMSIS_device_header.
+
+The static library libcmsis-core.a contains irq_ctrl_gic.c, compiled for
+the A-profile GIC in generic Thumb code. Its IRQ_SetHandler/
+IRQ_GetHandler functions are plain table operations and safe to call from
+any core; the GIC register functions only work on hardware with a GIC.
+
+The CMSIS architecture header (armv7a.h / armv8a.h) is inferred from the
+-mcpu flag of the build (Cortex-A5/A7/A8/A9/A12/A15/A17 use armv7a.h,
+Cortex-A32 and later use armv8a.h, unknown defaults to armv8a.h); set the
+CMake cache variable CMSIS_DEVICE_HEADER to override.
+
+The cmsis-core feature is the whole of this port today; driver
+(CMSIS/Driver) and rtos2 (CMSIS/RTOS2) are planned as additional
+features. (The feature is named cmsis-core because "core" is a reserved
+feature name in vcpkg.)
