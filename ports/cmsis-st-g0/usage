@@ -1,0 +1,38 @@
+cmsis-st-g0 provides the STM32G0 CMSIS device headers and the system/startup
+template sources:
+
+    find_package(cmsis-st-g0 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::cmsis::g0)
+
+Applications must define a series macro (e.g. STM32G071xx) and include
+"stm32g071xx.h" (which pulls in core_cm0plus.h from the cmsis-6 port). Select
+the series with the matching port feature (stm32g071xx, stm32g030xx, ...)
+— it is forwarded as a compile definition on unofficial::st::cmsis::g0 to the HAL
+library build (st-hal-g0) and to applications.
+
+Two optional features (both off by default) compile the templates into a
+single static library (libcmsis-st-g0.a) — select them together with a
+series feature:
+
+    "features": [ "stm32g071xx", "with-startup", "with-system" ]
+
+    find_package(cmsis-st-g0 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::cmsis::g0)
+
+With the features selected, unofficial::st::cmsis::g0 itself is the compiled library:
+it contains the selected series' startup object (with-startup) and
+system_stm32g0xx.c (with-system), carries the series macro definition and
+links unofficial::cmsis-6::core. Without them it stays a header-only interface target and
+the template sources are shipped under <prefix>/src.
+
+Nothing references the startup object by default, so force it into the link
+with -Wl,-u,Reset_Handler; its Reset_Handler calls SystemInit and
+__libc_init_array before main(). with-startup is meant for exactly one
+selected series.
+
+The template sources themselves remain installed under <prefix>/src
+(CMSIS_STM32G0_SRC_DIR) only when the compiled library is not used: add the
+startup file matching your chip (src/gcc/startup_stm32g071xx.s etc.) and
+system_stm32g0xx.c to your application's build instead if you compile them
+yourself, and call SystemInit() early at boot. Projects created by
+STM32CubeMX already contain these files and do not need them from here.

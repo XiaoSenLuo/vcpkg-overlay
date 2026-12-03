@@ -1,0 +1,60 @@
+{
+  "name": "cmsis-st-g0",
+  "version": "1.4.5",
+  "port-version": 0,
+  "description": "ST STM32G0 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_g0",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "features": {
+    "stm32g030xx": {
+      "description": "STM32G030xx devices"
+    },
+    "stm32g031xx": {
+      "description": "STM32G031xx devices"
+    },
+    "stm32g041xx": {
+      "description": "STM32G041xx devices"
+    },
+    "stm32g050xx": {
+      "description": "STM32G050xx devices"
+    },
+    "stm32g051xx": {
+      "description": "STM32G051xx devices"
+    },
+    "stm32g061xx": {
+      "description": "STM32G061xx devices"
+    },
+    "stm32g070xx": {
+      "description": "STM32G070xx devices"
+    },
+    "stm32g071xx": {
+      "description": "STM32G071xx devices"
+    },
+    "stm32g081xx": {
+      "description": "STM32G081xx devices"
+    },
+    "stm32g0b0xx": {
+      "description": "STM32G0B0xx devices"
+    },
+    "stm32g0b1xx": {
+      "description": "STM32G0B1xx devices"
+    },
+    "stm32g0c1xx": {
+      "description": "STM32G0C1xx devices"
+    },
+    "with-startup": {
+      "description": "Compile the selected series' startup file(s) into the single static library (unofficial::st::cmsis::g0)"
+    },
+    "with-system": {
+      "description": "Compile system_stm32g0xx.c into the single static library (unofficial::st::cmsis::g0)"
+    }
+  }
+}
