@@ -135,6 +135,11 @@ endif()
 set_property(CACHE ARM_NONE_EABI_CPU PROPERTY STRINGS ${_arm_none_eabi_cpu_values})
 set(ARM_NONE_EABI_FPU "" CACHE STRING "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)")
 set(ARM_NONE_EABI_FLOAT_ABI "" CACHE STRING "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)")
+set(ARM_NONE_EABI_INSTRUCTION_SET
+    ""
+    CACHE STRING
+    "Instruction set: auto (default; thumb when the core supports it), thumb or arm"
+)
 
 # ARM_NONE_EABI_FPU / ARM_NONE_EABI_FLOAT_ABI accept only values GCC's
 # -mfpu/-mfloat-abi understand; "auto" means derive the FPU from -mcpu (no
@@ -182,6 +187,19 @@ endif()
 
 set_property(CACHE ARM_NONE_EABI_FPU PROPERTY STRINGS ${_arm_none_eabi_fpu_values})
 set_property(CACHE ARM_NONE_EABI_FLOAT_ABI PROPERTY STRINGS ${_arm_none_eabi_float_abi_values})
+
+# "auto" prefers Thumb (smaller, the usual bare-metal choice) and falls back
+# to ARM for the legacy ARMv4 cores that have no Thumb; thumb/arm force it
+set(_arm_none_eabi_instruction_set_values auto thumb arm)
+
+if(ARM_NONE_EABI_INSTRUCTION_SET AND NOT ARM_NONE_EABI_INSTRUCTION_SET IN_LIST _arm_none_eabi_instruction_set_values)
+    message(
+        FATAL_ERROR
+        "ARM_NONE_EABI_INSTRUCTION_SET '${ARM_NONE_EABI_INSTRUCTION_SET}' is invalid; valid values: ${_arm_none_eabi_instruction_set_values}"
+    )
+endif()
+
+set_property(CACHE ARM_NONE_EABI_INSTRUCTION_SET PROPERTY STRINGS ${_arm_none_eabi_instruction_set_values})
 
 set(CMAKE_C_COMPILER arm-none-eabi-gcc)
 set(CMAKE_CXX_COMPILER arm-none-eabi-g++)
@@ -235,6 +253,37 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     endif()
     if(ARM_NONE_EABI_FLOAT_ABI)
         string(APPEND _arm_none_eabi_flags " -mfloat-abi=${ARM_NONE_EABI_FLOAT_ABI}")
+    endif()
+    # Instruction set: prefer Thumb; the legacy ARMv4 cores without Thumb
+    # fall back to ARM. -mthumb-interwork is accepted by all Thumb-capable
+    # cores (thumb_interwork defaults to disabled) and marks legacy v4T/v5T
+    # code as interworking-safe.
+    set(_arm_none_eabi_no_thumb_cores
+        arm8
+        arm810
+        strongarm
+        strongarm110
+        fa526
+        fa626
+        arm9
+        arm920t
+        arm920
+        arm922t
+        arm940t
+        ep9312
+    )
+    set(_arm_none_eabi_iset "${ARM_NONE_EABI_INSTRUCTION_SET}")
+    if(NOT _arm_none_eabi_iset OR _arm_none_eabi_iset STREQUAL "auto")
+        if(ARM_NONE_EABI_CPU IN_LIST _arm_none_eabi_no_thumb_cores)
+            set(_arm_none_eabi_iset "arm")
+        else()
+            set(_arm_none_eabi_iset "thumb")
+        endif()
+    endif()
+    if(_arm_none_eabi_iset STREQUAL "thumb")
+        string(APPEND _arm_none_eabi_flags " -mthumb -mthumb-interwork")
+    elseif(_arm_none_eabi_iset STREQUAL "arm")
+        string(APPEND _arm_none_eabi_flags " -marm")
     endif()
     # Size-optimization defaults for embedded targets: per-function/data
     # sections (so the linker's --gc-sections can discard unused code), and no
