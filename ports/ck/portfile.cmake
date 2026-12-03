@@ -2,11 +2,10 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO concurrencykit/ck
     REF "${VERSION}"
-    SHA512 c3a93a8bbdab2c81ccbfe8f38a17677b912bc157c231c960330cb130e93c35e3aab6b2fd1695d0ea28dbe3e12297851f1b96ef1ee21ca4e4c0065c91b83f51c3
+    SHA512
+        c3a93a8bbdab2c81ccbfe8f38a17677b912bc157c231c960330cb130e93c35e3aab6b2fd1695d0ea28dbe3e12297851f1b96ef1ee21ca4e4c0065c91b83f51c3
     HEAD_REF master
-    PATCHES
-        0001-fix-cross-compiler-detect.patch
-        0002-fix-header-file-detect.patch
+    PATCHES 0001-fix-cross-compiler-detect.patch 0002-fix-header-file-detect.patch
 )
 
 string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "static" DISABLE_SHARED)
@@ -46,10 +45,11 @@ if(VCPKG_CROSSCOMPILING)
     else()
         set(CK_PLATFORM "unknown")
     endif()
-    
-    list(APPEND OPTIONS
+
+    list(
+        APPEND OPTIONS
         --platform=${CK_PLATFORM}
-        # --profile=${CK_PLATFORM}   
+        # --profile=${CK_PLATFORM}
         "CC=${VCPKG_DETECTED_CMAKE_C_COMPILER}"
     )
 
@@ -66,8 +66,7 @@ endif()
 vcpkg_make_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     DISABLE_DEFAULT_OPTIONS
-    OPTIONS
-        ${OPTIONS}
+    OPTIONS ${OPTIONS}
     OPTIONS_RELEASE
         --prefix=
         --libdir=lib
@@ -86,17 +85,13 @@ vcpkg_make_install()
 
 vcpkg_fixup_pkgconfig()
 
-file(REMOVE_RECURSE
-    "${CURRENT_PACKAGES_DIR}/debug/include"
-    "${CURRENT_PACKAGES_DIR}/debug/share"
-)
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include" "${CURRENT_PACKAGES_DIR}/debug/share")
 
 # 安装独立的 CMake 配置与 usage 文件
-file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/unofficial-ck-config.cmake"
-     DESTINATION "${CURRENT_PACKAGES_DIR}/share/unofficial-${PORT}"
+file(
+    INSTALL "${CMAKE_CURRENT_LIST_DIR}/unofficial-ck-config.cmake"
+    DESTINATION "${CURRENT_PACKAGES_DIR}/share/unofficial-${PORT}"
 )
-file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage"
-     DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}"
-)
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")

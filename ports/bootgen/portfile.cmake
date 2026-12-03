@@ -10,19 +10,16 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO Xilinx/bootgen
     REF 0e336a00dcff5842648f4a1e9f919abf7c960d97 # xilinx_v2025.2
-    SHA512 59dbcc7a8a5d8730a848d3dd2688ef054bcf2dc4dd968561df7f66d4426f6e8efc538b31513b6e339c724555fb33533d276327516909a73dcb2e3bc130454566
+    SHA512
+        59dbcc7a8a5d8730a848d3dd2688ef054bcf2dc4dd968561df7f66d4426f6e8efc538b31513b6e339c724555fb33533d276327516909a73dcb2e3bc130454566
     HEAD_REF master
-    PATCHES
-        patches/0001-drop-applink-include.patch
-        patches/0002-include-stdio-in-hss-param.patch
+    PATCHES patches/0001-drop-applink-include.patch patches/0002-include-stdio-in-hss-param.patch
 )
 
 file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" DESTINATION "${SOURCE_PATH}")
 file(COPY "${CMAKE_CURRENT_LIST_DIR}/hss_thread_single.c" DESTINATION "${SOURCE_PATH}/lms-hash-sigs")
 
-vcpkg_cmake_configure(
-    SOURCE_PATH "${SOURCE_PATH}"
-)
+vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}")
 vcpkg_cmake_install()
 
 # A dynamically linked exe ships the OpenSSL DLLs it needs next to itself.

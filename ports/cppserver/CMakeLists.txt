@@ -37,43 +37,43 @@ elseif(APPLE)
     target_link_options(cppserver PRIVATE -Wl,-no_warn_duplicate_libraries)
 endif()
 
-target_include_directories(cppserver
-    PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_include_directories(
+    cppserver
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
 
-target_link_libraries(cppserver
-    PUBLIC
-        OpenSSL::SSL
-        OpenSSL::Crypto
-        asio::asio
-        cppcommon::cppcommon
-        Threads::Threads)
+target_link_libraries(
+    cppserver
+    PUBLIC OpenSSL::SSL OpenSSL::Crypto asio::asio cppcommon::cppcommon Threads::Threads
+)
 
-install(TARGETS cppserver
+install(
+    TARGETS cppserver
     EXPORT cppserver-targets
     ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
     LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+)
 
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/"
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
 
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/cppserver-config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config.cmake"
-    INSTALL_DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver")
+    INSTALL_DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver"
+)
 
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config-version.cmake"
     VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion)
+    COMPATIBILITY SameMajorVersion
+)
 
-install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config-version.cmake"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver")
+install(
+    FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/cppserver-config-version.cmake"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver"
+)
 
-install(EXPORT cppserver-targets
-    NAMESPACE cppserver::
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver")
+install(EXPORT cppserver-targets NAMESPACE cppserver:: DESTINATION "${CMAKE_INSTALL_DATADIR}/cppserver")

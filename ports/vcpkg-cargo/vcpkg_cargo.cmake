@@ -125,9 +125,12 @@ function(vcpkg_cargo_target_triple OUT_VAR)
     endif()
 
     if(_triple STREQUAL "")
-        message(FATAL_ERROR "The vcpkg triplet '${TARGET_TRIPLET}' has no equivalent \
+        message(
+            FATAL_ERROR
+            "The vcpkg triplet '${TARGET_TRIPLET}' has no equivalent \
 Rust target (no matching entry in \`rustup target list\`). Extend \
-vcpkg_cargo_target_triple() in ${CMAKE_CURRENT_LIST_FILE} if a mapping exists.")
+vcpkg_cargo_target_triple() in ${CMAKE_CURRENT_LIST_FILE} if a mapping exists."
+        )
     endif()
     set(${OUT_VAR} "${_triple}" PARENT_SCOPE)
 endfunction()
@@ -176,8 +179,11 @@ function(vcpkg_cargo_setup)
         # Fall back to a system installation of Rust (e.g. rustup).
         find_program(_system_cargo cargo)
         if(NOT _system_cargo)
-            message(FATAL_ERROR "Could not find a Rust toolchain. \
-Install the host port 'vcpkg-tool-rust' (dependency of 'vcpkg-cargo'), or make cargo available on PATH.")
+            message(
+                FATAL_ERROR
+                "Could not find a Rust toolchain. \
+Install the host port 'vcpkg-tool-rust' (dependency of 'vcpkg-cargo'), or make cargo available on PATH."
+            )
         endif()
         message(STATUS "Using system Rust toolchain: ${_system_cargo}")
         cmake_path(GET _system_cargo PARENT_PATH _cargo_bin_dir)
@@ -202,14 +208,20 @@ Install the host port 'vcpkg-tool-rust' (dependency of 'vcpkg-cargo'), or make c
 
     # Query the toolchain version and host triple once.
     execute_process(
-        COMMAND "${_cargo}" --version
-        OUTPUT_VARIABLE _cargo_version_output
+        COMMAND
+        "${_cargo}"
+        --version
+        OUTPUT_VARIABLE
+        _cargo_version_output
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
     string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" _cargo_version "${_cargo_version_output}")
     execute_process(
-        COMMAND "${_rustc}" -vV
-        OUTPUT_VARIABLE _rustc_vv_output
+        COMMAND
+        "${_rustc}"
+        -vV
+        OUTPUT_VARIABLE
+        _rustc_vv_output
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
     string(REGEX MATCH "host:[ \t]*[A-Za-z0-9_-]+" _rust_host_line "${_rustc_vv_output}")
@@ -230,14 +242,19 @@ Install the host port 'vcpkg-tool-rust' (dependency of 'vcpkg-cargo'), or make c
 
     # Equivalent of `rustup target add <target>`: make sure the toolchain carries
     # the std library of the requested target.
-    if(NOT "${_target_triple}" STREQUAL "${_rust_host_triple}"
-       AND _toolchain_dir
-       AND NOT EXISTS "${_toolchain_dir}/lib/rustlib/${_target_triple}/lib")
-        message(FATAL_ERROR "The Rust toolchain of 'vcpkg-tool-rust' (host: ${_rust_host_triple}) \
+    if(
+        NOT "${_target_triple}" STREQUAL "${_rust_host_triple}"
+        AND _toolchain_dir
+        AND NOT EXISTS "${_toolchain_dir}/lib/rustlib/${_target_triple}/lib"
+    )
+        message(
+            FATAL_ERROR
+            "The Rust toolchain of 'vcpkg-tool-rust' (host: ${_rust_host_triple}) \
 does not provide the std library for the Rust target '${_target_triple}' required by the vcpkg \
 triplet '${TARGET_TRIPLET}'. Add the component from \
 https://static.rust-lang.org/dist/rust-std-${_cargo_version}-${_target_triple}.tar.gz \
-to the 'vcpkg-tool-rust' port (SHA512 + host family target list).")
+to the 'vcpkg-tool-rust' port (SHA512 + host family target list)."
+        )
     endif()
 
     if(NOT "${_target_triple}" STREQUAL "${_rust_host_triple}")
@@ -288,8 +305,11 @@ to the 'vcpkg-tool-rust' port (SHA512 + host family target list).")
         list(GET _native_cc 0 _native_cc_program)
         set(_native_cc_dumpmachine "")
         execute_process(
-            COMMAND "${_native_cc_program}" -dumpmachine
-            OUTPUT_VARIABLE _native_cc_dumpmachine
+            COMMAND
+            "${_native_cc_program}"
+            -dumpmachine
+            OUTPUT_VARIABLE
+            _native_cc_dumpmachine
             OUTPUT_STRIP_TRAILING_WHITESPACE
             ERROR_QUIET
         )
@@ -304,8 +324,11 @@ to the 'vcpkg-tool-rust' port (SHA512 + host family target list).")
             find_program(_host_cc NAMES cc gcc clang)
             find_program(_host_cxx NAMES c++ g++ clang++)
             if(_host_cc)
-                message(STATUS "CC '${_native_cc_program}' targets '${_native_cc_arch}' but the cargo \
-target is '${_target_triple}'; using host compiler '${_host_cc}' for the native cargo build")
+                message(
+                    STATUS
+                    "CC '${_native_cc_program}' targets '${_native_cc_arch}' but the cargo \
+target is '${_target_triple}'; using host compiler '${_host_cc}' for the native cargo build"
+                )
                 set(ENV{CC} "${_host_cc}")
                 set(ENV{HOST_CC} "${_host_cc}")
             endif()
@@ -363,10 +386,19 @@ function(vcpkg_cargo_build)
     vcpkg_cargo_setup()
     # Propagate the setup results to the caller: vcpkg_cargo_setup exports them
     # to the scope of this function when reached through vcpkg_cargo_build.
-    foreach(_var IN ITEMS
-        VCPKG_CARGO_EXECUTABLE VCPKG_RUSTC_EXECUTABLE VCPKG_RUST_HOST_TRIPLE
-        VCPKG_RUST_TARGET_TRIPLE VCPKG_CARGO_VERSION VCPKG_CARGO_HOME
-        VCPKG_CARGO_BIN_DIR VCPKG_CARGO_PATH_SEP)
+    foreach(
+        _var
+        IN
+        ITEMS
+            VCPKG_CARGO_EXECUTABLE
+            VCPKG_RUSTC_EXECUTABLE
+            VCPKG_RUST_HOST_TRIPLE
+            VCPKG_RUST_TARGET_TRIPLE
+            VCPKG_CARGO_VERSION
+            VCPKG_CARGO_HOME
+            VCPKG_CARGO_BIN_DIR
+            VCPKG_CARGO_PATH_SEP
+    )
         set(${_var} "${${_var}}" PARENT_SCOPE)
     endforeach()
 

@@ -7,7 +7,8 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO slint-ui/slint
     REF "v${VERSION}"
-    SHA512 e515249390aaed5b3bc6d3ef41222910ef7e36cf2937472aae28e18e6480d33ca63d9d0c7f41bc7895ac8a5f96bbbd3147af2f54cfa3a52367ba52c7ec50ebea
+    SHA512
+        e515249390aaed5b3bc6d3ef41222910ef7e36cf2937472aae28e18e6480d33ca63d9d0c7f41bc7895ac8a5f96bbbd3147af2f54cfa3a52367ba52c7ec50ebea
     HEAD_REF master
 )
 
@@ -24,21 +25,21 @@ vcpkg_cargo_setup()
 # The renderer features map 1:1 to SLINT_FEATURE_* CMake options and from there
 # to cargo features of the slint-cpp crate. Upstream defaults femtovg+software
 # on desktop platforms, so every renderer is passed explicitly.
-vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
+vcpkg_check_features(
+    OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        software     SLINT_FEATURE_RENDERER_SOFTWARE
-        femtovg      SLINT_FEATURE_RENDERER_FEMTOVG
-        skia         SLINT_FEATURE_RENDERER_SKIA
+        software
+        SLINT_FEATURE_RENDERER_SOFTWARE
+        femtovg
+        SLINT_FEATURE_RENDERER_FEMTOVG
+        skia
+        SLINT_FEATURE_RENDERER_SKIA
 )
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}/api/cpp"
-    OPTIONS
-        ${FEATURE_OPTIONS}
-        -DSLINT_BUILD_TESTING=OFF
-        "-DRust_ROOT=${CURRENT_HOST_INSTALLED_DIR}/tools/rust"
-    MAYBE_UNUSED_VARIABLES
-        SLINT_BUILD_TESTING
+    OPTIONS ${FEATURE_OPTIONS} -DSLINT_BUILD_TESTING=OFF "-DRust_ROOT=${CURRENT_HOST_INSTALLED_DIR}/tools/rust"
+    MAYBE_UNUSED_VARIABLES SLINT_BUILD_TESTING
 )
 
 # rustc always links the release UCRT (/MD) on msvc targets, also for cargo's

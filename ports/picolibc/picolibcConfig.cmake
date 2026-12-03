@@ -11,10 +11,14 @@ if(NOT PICOLIBC_GCC_EXECUTABLE)
     message(FATAL_ERROR "picolibc: arm-none-eabi-gcc was not found on PATH")
 endif()
 execute_process(
-    COMMAND "${PICOLIBC_GCC_EXECUTABLE}" -print-file-name=include
-    OUTPUT_VARIABLE _picolibc_gcc_include
+    COMMAND
+    "${PICOLIBC_GCC_EXECUTABLE}"
+    -print-file-name=include
+    OUTPUT_VARIABLE
+    _picolibc_gcc_include
     OUTPUT_STRIP_TRAILING_WHITESPACE
-    RESULT_VARIABLE _picolibc_gcc_include_result
+    RESULT_VARIABLE
+    _picolibc_gcc_include_result
 )
 if(NOT _picolibc_gcc_include_result EQUAL 0 OR "${_picolibc_gcc_include}" STREQUAL "include")
     message(FATAL_ERROR "picolibc: could not query the arm-none-eabi-gcc include directory")
@@ -25,25 +29,31 @@ if(NOT TARGET picolibc::picolibc)
     # -nostdinc drops every default include directory, the toolchain's newlib
     # headers among them. The specs file adds picolibc's own headers back; the
     # GCC headers that -nostdinc removed along with newlib are re-added by hand.
-    target_compile_options(picolibc::picolibc INTERFACE
-        "-nostdinc"
-        "-isystem" "${_picolibc_gcc_include}"
-        "--specs=${PICOLIBC_PREFIX}/lib/picolibc.specs"
-        "--picolibc-prefix=${PICOLIBC_PREFIX}"
-        "--sysroot=${PICOLIBC_PREFIX}")
-    target_link_options(picolibc::picolibc INTERFACE
-        "--specs=${PICOLIBC_PREFIX}/lib/picolibc.specs"
-        "--picolibc-prefix=${PICOLIBC_PREFIX}"
-        "--sysroot=${PICOLIBC_PREFIX}"
-        "-nostdlib"
-        "-nostartfiles")
+    target_compile_options(
+        picolibc::picolibc
+        INTERFACE
+            "-nostdinc"
+            "-isystem"
+            "${_picolibc_gcc_include}"
+            "--specs=${PICOLIBC_PREFIX}/lib/picolibc.specs"
+            "--picolibc-prefix=${PICOLIBC_PREFIX}"
+            "--sysroot=${PICOLIBC_PREFIX}"
+    )
+    target_link_options(
+        picolibc::picolibc
+        INTERFACE
+            "--specs=${PICOLIBC_PREFIX}/lib/picolibc.specs"
+            "--picolibc-prefix=${PICOLIBC_PREFIX}"
+            "--sysroot=${PICOLIBC_PREFIX}"
+            "-nostdlib"
+            "-nostartfiles"
+    )
     # libc and the libm stub come from picolibc and are found through the
     # specs search paths; libgcc comes from the toolchain. No startup code and
     # no OS interface are linked: real SDKs provide both (their own CRT and a
     # minimal POSIX/OS API on top of it). Applications without an SDK can link
     # picolibc's own crt0 and semihost libraries themselves (see usage).
-    target_link_libraries(picolibc::picolibc INTERFACE
-        "-lc" "-lm" "-lgcc")
+    target_link_libraries(picolibc::picolibc INTERFACE "-lc" "-lm" "-lgcc")
 endif()
 
 unset(_picolibc_gcc_include)

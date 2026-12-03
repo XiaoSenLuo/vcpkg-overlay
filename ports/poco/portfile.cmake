@@ -2,7 +2,8 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO pocoproject/poco
     REF "poco-${VERSION}-release"
-    SHA512 a7a8b1a92e5a15d5409b3db5ace8045cab987faa6ce7a4ac241a595dc558d4527d07fa166a184ad54ddb1919895d9d0e6a43f28b122beff91713c3748d96fb0c
+    SHA512
+        a7a8b1a92e5a15d5409b3db5ace8045cab987faa6ce7a4ac241a595dc558d4527d07fa166a184ad54ddb1919895d9d0e6a43f28b122beff91713c3748d96fb0c
     HEAD_REF devel
     PATCHES
         0001-fix-dependency.patch
@@ -21,37 +22,64 @@ file(REMOVE "${SOURCE_PATH}/cmake/FindMySQL.cmake")
 # define Poco linkage type
 string(COMPARE EQUAL "${VCPKG_CRT_LINKAGE}" "static" POCO_MT)
 
-vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
+vcpkg_check_features(
+    OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        crypto                  ENABLE_CRYPTO
-        netssl                  ENABLE_NETSSL
-        pdf                     ENABLE_PDF
-        postgresql              ENABLE_DATA_POSTGRESQL
-        encodings               ENABLE_ENCODINGS
-        encodings-compiler      ENABLE_ENCODINGS_COMPILER
-        xml                     ENABLE_XML
-        json                    ENABLE_JSON
-        mongodb                 ENABLE_MONGODB
-        redis                   ENABLE_REDIS
-        prometheus              ENABLE_PROMETHEUS
-        util                    ENABLE_UTIL
-        net                     ENABLE_NET
-        zip                     ENABLE_ZIP
-        pocodoc                 ENABLE_POCODOC
-        pagecompiler            ENABLE_PAGECOMPILER
-        pagecompiler-file2page  ENABLE_PAGECOMPILER_FILE2PAGE
-        jwt                     ENABLE_JWT
-        data                    ENABLE_DATA
-        sqlite                  ENABLE_DATA_SQLITE
-        odbc                    ENABLE_DATA_ODBC
-        activerecord            ENABLE_ACTIVERECORD
-        activerecord-compiler   ENABLE_ACTIVERECORD_COMPILER
-        sevenzip                ENABLE_SEVENZIP
-        cpp-parser              ENABLE_CPPPARSER
-        trace                   ENABLE_TRACE
+        crypto
+        ENABLE_CRYPTO
+        netssl
+        ENABLE_NETSSL
+        pdf
+        ENABLE_PDF
+        postgresql
+        ENABLE_DATA_POSTGRESQL
+        encodings
+        ENABLE_ENCODINGS
+        encodings-compiler
+        ENABLE_ENCODINGS_COMPILER
+        xml
+        ENABLE_XML
+        json
+        ENABLE_JSON
+        mongodb
+        ENABLE_MONGODB
+        redis
+        ENABLE_REDIS
+        prometheus
+        ENABLE_PROMETHEUS
+        util
+        ENABLE_UTIL
+        net
+        ENABLE_NET
+        zip
+        ENABLE_ZIP
+        pocodoc
+        ENABLE_POCODOC
+        pagecompiler
+        ENABLE_PAGECOMPILER
+        pagecompiler-file2page
+        ENABLE_PAGECOMPILER_FILE2PAGE
+        jwt
+        ENABLE_JWT
+        data
+        ENABLE_DATA
+        sqlite
+        ENABLE_DATA_SQLITE
+        odbc
+        ENABLE_DATA_ODBC
+        activerecord
+        ENABLE_ACTIVERECORD
+        activerecord-compiler
+        ENABLE_ACTIVERECORD_COMPILER
+        sevenzip
+        ENABLE_SEVENZIP
+        cpp-parser
+        ENABLE_CPPPARSER
+        trace
+        ENABLE_TRACE
 )
 
-# POCO_ENABLE_NETSSL_WIN: 
+# POCO_ENABLE_NETSSL_WIN:
 # Use the unreleased NetSSL_Win module instead of (OpenSSL) NetSSL.
 # This is a variable which can be set in the triplet file.
 if(POCO_ENABLE_NETSSL_WIN)
@@ -59,7 +87,7 @@ if(POCO_ENABLE_NETSSL_WIN)
     list(APPEND FEATURE_OPTIONS "-DENABLE_NETSSL:BOOL=OFF")
 endif()
 
-if ("mysql" IN_LIST FEATURES OR "mariadb" IN_LIST FEATURES)
+if("mysql" IN_LIST FEATURES OR "mariadb" IN_LIST FEATURES)
     set(POCO_USE_MYSQL ON)
 else()
     set(POCO_USE_MYSQL OFF)
@@ -90,22 +118,22 @@ vcpkg_copy_pdbs()
 
 # Move apps to the tools folder
 set(tools)
-if (ENABLE_PAGECOMPILER)
+if(ENABLE_PAGECOMPILER)
     list(APPEND tools "cpspc")
 endif()
-if (ENABLE_PAGECOMPILER_FILE2PAGE)
+if(ENABLE_PAGECOMPILER_FILE2PAGE)
     list(APPEND tools "f2cpsp")
 endif()
-if (ENABLE_POCODOC)
+if(ENABLE_POCODOC)
     list(APPEND tools "PocoDoc")
 endif()
-if (ENABLE_ENCODINGS_COMPILER)
+if(ENABLE_ENCODINGS_COMPILER)
     list(APPEND tools "tec")
 endif()
-if (ENABLE_ACTIVERECORD_COMPILER)
+if(ENABLE_ACTIVERECORD_COMPILER)
     list(APPEND tools "poco-arc")
 endif()
-if (tools)
+if(tools)
     vcpkg_copy_tools(TOOL_NAMES ${tools} AUTO_CLEAN)
 endif()
 
@@ -132,9 +160,9 @@ if(EXISTS "${CURRENT_PACKAGES_DIR}/include/Poco/SQL/SQLite")
 endif()
 
 if(VCPKG_TARGET_IS_WINDOWS)
-  vcpkg_cmake_config_fixup(CONFIG_PATH cmake)
+    vcpkg_cmake_config_fixup(CONFIG_PATH cmake)
 else()
-  vcpkg_cmake_config_fixup(CONFIG_PATH lib/cmake/Poco)
+    vcpkg_cmake_config_fixup(CONFIG_PATH lib/cmake/Poco)
 endif()
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")

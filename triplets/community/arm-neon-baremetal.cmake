@@ -1,4 +1,3 @@
-
 set(VCPKG_TARGET_ARCHITECTURE arm)
 set(VCPKG_CRT_LINKAGE static)
 set(VCPKG_LIBRARY_LINKAGE static)
@@ -8,15 +7,17 @@ set(VCPKG_BUILD_TYPE release)
 set(VCPKG_C_FLAGS_RELEASE "-Os")
 set(VCPKG_CXX_FLAGS_RELEASE "-Os")
 
-# vcpkg clears the environment for the build processes; keep what locates the
-# toolchain files and the arm-none-eabi-* programs.
+# vcpkg clears the environment for the build processes. Tracked variables
+# enter the ABI hash (changing them rebuilds); ARM_NONE_EABI_* selects the
+# core a port such as cmsis-6 compiles its A-profile sources for.
+set(VCPKG_ENV_PASSTHROUGH ARM_NONE_EABI_CPU ARM_NONE_EABI_FPU ARM_NONE_EABI_FLOAT_ABI)
 set(VCPKG_ENV_PASSTHROUGH_UNTRACKED VCPKG_ROOT PATH)
 
 if(NOT DEFINED ENV{VCPKG_ROOT})
     message(FATAL_ERROR "not defined environment variable: VCPKG_ROOT")
 endif()
 
-if (NOT DEFINED VCPKG_CHAINLOAD_TOOLCHAIN_FILE)
+if(NOT DEFINED VCPKG_CHAINLOAD_TOOLCHAIN_FILE)
     set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE $ENV{VCPKG_ROOT}/scripts/toolchains/arm-none-eabi-gcc.cmake)
 endif()
 
@@ -28,6 +29,6 @@ endif()
 
 # Nothing can be linked against a C library before picolibc is built, so meson
 # must not sanity-check the compiler by linking a test program.
-if (NOT DEFINED VCPKG_MESON_CROSS_FILE)
+if(NOT DEFINED VCPKG_MESON_CROSS_FILE)
     set(VCPKG_MESON_CROSS_FILE $ENV{VCPKG_ROOT}/scripts/toolchains/arm-none-eabi-gcc.meson-cross.txt)
 endif()

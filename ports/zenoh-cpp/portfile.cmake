@@ -6,10 +6,10 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO eclipse-zenoh/zenoh-cpp
     REF "${VERSION}"
-    SHA512 5282d990577c5898137079413324ff6c605d03f9a020f1900f7efdd7babf252b6097ea33990ff887010e4c49ecf78405322fc4c3799be9879b981e203aab5f1e
+    SHA512
+        5282d990577c5898137079413324ff6c605d03f9a020f1900f7efdd7babf252b6097ea33990ff887010e4c49ecf78405322fc4c3799be9879b981e203aab5f1e
     HEAD_REF main
-    PATCHES
-        0001-find-zenohc-dependency.patch
+    PATCHES 0001-find-zenohc-dependency.patch
 )
 
 vcpkg_cmake_configure(

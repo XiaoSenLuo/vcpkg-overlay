@@ -26,11 +26,10 @@ endif()
 
 if(WIN32)
     # Windows platform flags from upstream SetPlatformFeatures.cmake
-    target_compile_definitions(cppcommon PUBLIC
-        WIN32_LEAN_AND_MEAN
-        _CRT_SECURE_NO_DEPRECATE
-        _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS
-        _WIN32_WINNT=0x0A00)
+    target_compile_definitions(
+        cppcommon
+        PUBLIC WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_DEPRECATE _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS _WIN32_WINNT=0x0A00
+    )
     # Stack trace, RPC and user environment handling
     target_link_libraries(cppcommon PRIVATE Dbghelp Rpcrt4 Userenv)
 elseif(APPLE)
@@ -42,40 +41,40 @@ else()
     target_link_libraries(cppcommon PRIVATE ${LIBUUID_LIBRARY} ${CMAKE_DL_LIBS})
 endif()
 
-target_include_directories(cppcommon
-    PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_include_directories(
+    cppcommon
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
 
-target_link_libraries(cppcommon
-    PUBLIC
-        fmt::fmt
-        Threads::Threads)
+target_link_libraries(cppcommon PUBLIC fmt::fmt Threads::Threads)
 
-install(TARGETS cppcommon
+install(
+    TARGETS cppcommon
     EXPORT cppcommon-targets
     ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
     LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+)
 
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/"
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
 
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/cppcommon-config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config.cmake"
-    INSTALL_DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon")
+    INSTALL_DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon"
+)
 
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config-version.cmake"
     VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion)
+    COMPATIBILITY SameMajorVersion
+)
 
-install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config-version.cmake"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon")
+install(
+    FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/cppcommon-config-version.cmake"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon"
+)
 
-install(EXPORT cppcommon-targets
-    NAMESPACE cppcommon::
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon")
+install(EXPORT cppcommon-targets NAMESPACE cppcommon:: DESTINATION "${CMAKE_INSTALL_DATADIR}/cppcommon")

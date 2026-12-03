@@ -15,7 +15,8 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO chronoxor/CppCommon
     REF 9eba9ba6034a2b408a50fb84593adb8730e5e954
-    SHA512 058f7b461d647185e4a40ce325f6bb03c5c53ea17102b81ff32c99a5e36dfc8b8c91931cb0928bf1ff60bfb64c2ef7f3a4acdcbb756bfb4e69468bca84b8a6cf
+    SHA512
+        058f7b461d647185e4a40ce325f6bb03c5c53ea17102b81ff32c99a5e36dfc8b8c91931cb0928bf1ff60bfb64c2ef7f3a4acdcbb756bfb4e69468bca84b8a6cf
     HEAD_REF main
     PATCHES
         patches/0001-guard-vld-include.patch
@@ -23,12 +24,12 @@ vcpkg_from_github(
         patches/0003-include-sys-time.patch
 )
 
-file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" "${CMAKE_CURRENT_LIST_DIR}/cppcommon-config.cmake.in"
-    DESTINATION "${SOURCE_PATH}")
-
-vcpkg_cmake_configure(
-    SOURCE_PATH "${SOURCE_PATH}"
+file(
+    COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" "${CMAKE_CURRENT_LIST_DIR}/cppcommon-config.cmake.in"
+    DESTINATION "${SOURCE_PATH}"
 )
+
+vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}")
 
 vcpkg_cmake_install()
 vcpkg_cmake_config_fixup()

@@ -6,7 +6,8 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO eclipse-zenoh/zenoh-c
     REF "${VERSION}"
-    SHA512 92b17cb164c32715c423e83579dc5b855df42e681ca1f6c3b582a7c18a218449573c6e4975f6f63e50831911c854e192898394ce151d1ff8a3f15fc0af625f36
+    SHA512
+        92b17cb164c32715c423e83579dc5b855df42e681ca1f6c3b582a7c18a218449573c6e4975f6f63e50831911c854e192898394ce151d1ff8a3f15fc0af625f36
     HEAD_REF main
 )
 
@@ -70,8 +71,7 @@ vcpkg_cmake_configure(
         "-DZENOHC_CARGO_FLAGS=${_cargo_flags}"
         "-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=${_cargo_env_file}"
         -DZENOHC_BUILD_TESTS_WITH_CXX=FALSE
-    MAYBE_UNUSED_VARIABLES
-        ZENOHC_BUILD_TESTS_WITH_CXX
+    MAYBE_UNUSED_VARIABLES ZENOHC_BUILD_TESTS_WITH_CXX
 )
 
 # Note: rustc always links the *release* UCRT (/MD) on msvc targets, also for cargo's

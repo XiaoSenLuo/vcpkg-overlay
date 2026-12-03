@@ -14,18 +14,31 @@ find_package(OpenSSL REQUIRED)
 find_package(Threads REQUIRED)
 
 set(BOOTGEN_INCLUDE_DIRS
-    bisonflex common/include lms-hash-sigs spartanup/include utils/include
-    versal/include versal_2ve_2vm/include win_include zynq/include zynqmp/include)
+    bisonflex
+    common/include
+    lms-hash-sigs
+    spartanup/include
+    utils/include
+    versal/include
+    versal_2ve_2vm/include
+    win_include
+    zynq/include
+    zynqmp/include
+)
 
-file(GLOB BOOTGEN_SOURCES CONFIGURE_DEPENDS
+file(
+    GLOB BOOTGEN_SOURCES
+    CONFIGURE_DEPENDS
     bisonflex/*.cpp
     common/src/*.cpp
     spartanup/src/*.cpp
-    utils/src/*.c utils/src/*.cpp
+    utils/src/*.c
+    utils/src/*.cpp
     versal/src/*.cpp
     versal_2ve_2vm/src/*.cpp
     zynq/src/*.cpp
-    zynqmp/src/*.cpp)
+    zynqmp/src/*.cpp
+)
 
 file(GLOB HSS_SOURCES CONFIGURE_DEPENDS lms-hash-sigs/*.c)
 list(FILTER HSS_SOURCES EXCLUDE REGEX "/hss_thread_")
@@ -47,9 +60,10 @@ target_link_libraries(hss_lib_thread PUBLIC OpenSSL::SSL Threads::Threads)
 
 add_executable(bootgen ${BOOTGEN_SOURCES})
 target_include_directories(bootgen PRIVATE ${BOOTGEN_INCLUDE_DIRS})
-target_compile_definitions(bootgen PRIVATE
-    "RDI_VERSION=\"${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}\""
-    OPENSSL_SUPPRESS_DEPRECATED)
+target_compile_definitions(
+    bootgen
+    PRIVATE "RDI_VERSION=\"${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}\"" OPENSSL_SUPPRESS_DEPRECATED
+)
 if(MSVC)
     # The checked-in flex scanners include <unistd.h> unless flex's own switch is set
     target_compile_definitions(bootgen PRIVATE YY_NO_UNISTD_H)
