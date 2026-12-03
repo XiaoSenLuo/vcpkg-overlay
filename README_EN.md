@@ -10,29 +10,53 @@ any vcpkg installation root in one shot, and can fully undo the deployment with
 
 ```
 ports/                          Custom ports (overlay ports)
+├── bootgen                     AMD/Xilinx Bootgen (SoC boot image generator, host tool)
+├── cmsis-6                     Arm CMSIS-Core 6 (Cortex-M/A/R core headers + GIC IRQ
+│                               controller static library, CPU auto-inference)
+├── cmsis-st-f4                 ST STM32F4 CMSIS device layer (device headers +
+│                               system/startup templates, optional with-system/
+│                               with-startup static libraries)
+├── st-hal-f4                   ST STM32F4 HAL drivers (one static library per
+│                               cmsis-st-f4 series feature, stm32f4xx_hal_conf.h
+│                               owned by the application)
+├── cmsis-st-g0                 ST STM32G0 CMSIS device layer (device headers +
+│                               system/startup templates, optional with-system/
+│                               with-startup static library)
+├── st-hal-g0                   ST STM32G0 HAL drivers (one static library per
+│                               cmsis-st-g0 series feature, stm32g0xx_hal_conf.h
+│                               owned by the application)
 ├── ck                          C99 concurrency primitives / lock-free data structures
 ├── corrosion                   Rust <-> CMake integration module
 ├── cppcommon                   Common C++ utility library
 ├── cppserver                   Async C++ networking library on Asio/OpenSSL
 ├── poco                        POCO C++ libraries (patched port)
+├── picolibc                    picolibc bare-metal C library (arm-none-eabi,
+│                               multilib, with CMake export target)
 ├── slint                       Slint C++ GUI runtime
 ├── vcpkg-cargo                 Cargo build helper port (vcpkg_cargo_* functions)
 ├── vcpkg-tool-rust             Rust toolchain port (rustc/cargo/std -> tools/rust)
 ├── zenoh-c                     Zenoh C API
 └── zenoh-cpp                   Zenoh C++ API (header-only)
 toolchains/
-└── amd-linux.cmake             Cross-compilation toolchain for Linux on AMD targets
-                                (arm/x86/x64/arm64/riscv64, supports Yocto
-                                OECORE_NATIVE_SYSROOT)
+├── amd-linux.cmake             Cross-compilation toolchain for Linux on AMD targets
+│                               (arm/x86/x64/arm64/riscv64, supports Yocto
+│                               OECORE_NATIVE_SYSROOT)
+└── arm-none-eabi-gcc.cmake     arm-none-eabi bare-metal cross toolchain (core selected
+                                via ARM_NONE_EABI_CPU/FPU/FLOAT_ABI, ships a Meson
+                                cross fragment)
 triplets/community/
 ├── arm-amd-linux.cmake         ARM Linux triplet (static libraries)
-└── arm-amd-linux-dynamic.cmake ARM Linux triplet (dynamic libraries)
+├── arm-amd-linux-dynamic.cmake ARM Linux triplet (dynamic libraries)
+└── arm-neon-baremetal.cmake    arm-none-eabi bare-metal triplet (chains
+                                arm-none-eabi-gcc.cmake)
 scripts/
 └── generateRustSha.py          Maintenance tool for Rust distribution SHA512 hashes
-test/                           Tests (see "Tests" below)
+tmp/                            Tests (see "Tests" below)
 deploy-overlay.sh               Deploy script (Linux / macOS, bash)
 deploy-overlay.bat              Deploy script (Windows, cmd)
 deploy-overlay.ps1              Deploy script (Windows, PowerShell)
+formatter.ps1                   Formatter (gersemi for CMake, jq for vcpkg
+│                               manifest JSON, skips tmp/, test/)
 ```
 
 ## Deploy and Restore
@@ -120,15 +144,46 @@ In manifest mode, point `"overlay-ports"` in `vcpkg-configuration.json` at
 # {sh, bat, ps1} restore, 9 combinations in total. Each cell verifies the
 # deployed content, the preserved *.origin originals, and that the tree is
 # byte-identical to its pre-deploy state after restore.
-./test/cross-test.sh <vcpkg-root>
+./tmp/cross-test.sh <vcpkg-root>
 
 # zenoh-cpp end-to-end test (install -> build -> run a pub/sub round trip)
-./test/run-test.sh                                             # Linux / macOS
-powershell -ExecutionPolicy Bypass -File test/run-test.ps1     # Windows
+./tmp/run-test.sh                                             # Linux / macOS
+powershell -ExecutionPolicy Bypass -File tmp/run-test.ps1     # Windows
+
+# bootgen end-to-end test (manifest install -> run bootgen -> byte-compare with
+# the image built by the reference bootgen)
+powershell -ExecutionPolicy Bypass -File tmp/bootgen/sample/run-test.ps1   # Windows
+VCPKG_ROOT=<vcpkg-root> ./tmp/bootgen/sample/run-test.sh                   # Linux (run the Windows script first: it provides the reference image)
+
+# picolibc end-to-end test (manifest install -> pico-hello linked against
+# picolibc -> QEMU run on cortex-m4 / cortex-m4f; requires arm-none-eabi-gcc
+# and qemu-system-arm on PATH)
+powershell -ExecutionPolicy Bypass -File tmp/picolibc/sample/run-test.ps1   # Windows
+
+# cmsis-6 end-to-end test (manifest install -> pico-hello using the CMSIS-Core
+# A-profile headers + GIC irq_ctrl static library -> QEMU run on vexpress-a9)
+powershell -ExecutionPolicy Bypass -File tmp/cmsis/sample/run-test.ps1      # Windows
+
+# cmsis-st-f4 end-to-end test (stm32f407xx manifest feature -> device headers +
+# system/startup templates -> QEMU run on mps2-an386)
+powershell -ExecutionPolicy Bypass -File tmp/st-cmsis-f4/sample/run-test.ps1   # Windows
+
+# st-hal-f4 end-to-end test (cmsis-st-f4 series feature -> HAL static library ->
+# QEMU run on mps2-an386)
+powershell -ExecutionPolicy Bypass -File tmp/st-hal-f4/sample/run-test.ps1     # Windows
+
+# cmsis-st-g0 end-to-end test (stm32g071xx feature -> device headers +
+# startup/system static library -> QEMU run on microbit, cortex-m0 as the
+# M0+ stand-in)
+powershell -ExecutionPolicy Bypass -File tmp/st-cmsis-g0/sample/run-test.ps1   # Windows
+
+# st-hal-g0 end-to-end test (cmsis-st-g0 series feature -> HAL static library ->
+# QEMU run on microbit)
+powershell -ExecutionPolicy Bypass -File tmp/st-hal-g0/sample/run-test.ps1     # Windows
 ```
 
-The remaining test projects (`test/zenoh-demo`, `test/slint-demo`,
-`test/cargo-smoke`) are driven by the scripts above or by the instructions in
+The remaining test projects (`tmp/zenoh-demo`, `tmp/slint-demo`,
+`tmp/cargo-smoke`) are driven by the scripts above or by the instructions in
 their own directories.
 
 ## SHA512 Maintenance Tool
