@@ -1,0 +1,35 @@
+# cmsis-st-f4 consumer package: provides CMSIS::STM32F4, an interface target
+# for the STM32F4 CMSIS device headers, and exposes the installed template
+# sources (system/startup) via CMSIS_STM32F4_SRC_DIR.
+
+include(CMakeFindDependencyMacro)
+set(CMSIS_ST_F4_VERSION "@VERSION@")
+
+cmake_path(SET CMSIS_STM32F4_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+set(CMSIS_STM32F4_SRC_DIR "${CMSIS_STM32F4_PREFIX}/src")
+
+# STM32F4 series features selected in the consumer manifest (e.g.
+# stm32f407xx); st-hal-f4 builds one HAL library per entry
+set(CMSIS_ST_F4_SERIES "@SERIES_LIST@")
+
+# the device headers need the CMSIS core headers (core_cm4.h) from cmsis-6
+find_dependency(cmsis-6 CONFIG)
+
+# with-system / with-startup features: the single compiled cmsis-st-f4
+# library (startup and/or system objects of the selected series)
+if(EXISTS "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a" AND NOT TARGET CMSIS::STM32F4)
+    add_library(CMSIS::STM32F4 STATIC IMPORTED)
+    set_target_properties(CMSIS::STM32F4 PROPERTIES IMPORTED_LOCATION "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a")
+    target_include_directories(CMSIS::STM32F4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
+    target_compile_definitions(CMSIS::STM32F4 INTERFACE @SERIES_DEFINES@)
+    target_link_libraries(CMSIS::STM32F4 INTERFACE CMSIS::Core)
+else()
+    if(NOT TARGET CMSIS::STM32F4)
+        add_library(CMSIS::STM32F4 INTERFACE IMPORTED)
+        target_include_directories(CMSIS::STM32F4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
+        target_link_libraries(CMSIS::STM32F4 INTERFACE CMSIS::Core)
+        target_compile_definitions(CMSIS::STM32F4 INTERFACE @SERIES_DEFINES@)
+    endif()
+endif()
+
+set(CMSIS_ST_F4_FOUND TRUE)

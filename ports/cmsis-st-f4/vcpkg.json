@@ -1,0 +1,93 @@
+{
+  "name": "cmsis-st-f4",
+  "version": "2.6.12",
+  "port-version": 0,
+  "description": "ST STM32F4 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_f4",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "features": {
+    "stm32f401xc": {
+      "description": "STM32F401xC devices"
+    },
+    "stm32f401xe": {
+      "description": "STM32F401xE devices"
+    },
+    "stm32f405xx": {
+      "description": "STM32F405xx devices"
+    },
+    "stm32f407xx": {
+      "description": "STM32F407xx devices"
+    },
+    "stm32f410cx": {
+      "description": "STM32F410Cx devices"
+    },
+    "stm32f410rx": {
+      "description": "STM32F410Rx devices"
+    },
+    "stm32f410tx": {
+      "description": "STM32F410Tx devices"
+    },
+    "stm32f411xe": {
+      "description": "STM32F411xE devices"
+    },
+    "stm32f412cx": {
+      "description": "STM32F412Cx devices"
+    },
+    "stm32f412rx": {
+      "description": "STM32F412Rx devices"
+    },
+    "stm32f412vx": {
+      "description": "STM32F412Vx devices"
+    },
+    "stm32f412zx": {
+      "description": "STM32F412Zx devices"
+    },
+    "stm32f413xx": {
+      "description": "STM32F413xx devices"
+    },
+    "stm32f415xx": {
+      "description": "STM32F415xx devices"
+    },
+    "stm32f417xx": {
+      "description": "STM32F417xx devices"
+    },
+    "stm32f423xx": {
+      "description": "STM32F423xx devices"
+    },
+    "stm32f427xx": {
+      "description": "STM32F427xx devices"
+    },
+    "stm32f429xx": {
+      "description": "STM32F429xx devices"
+    },
+    "stm32f437xx": {
+      "description": "STM32F437xx devices"
+    },
+    "stm32f439xx": {
+      "description": "STM32F439xx devices"
+    },
+    "stm32f446xx": {
+      "description": "STM32F446xx devices"
+    },
+    "stm32f469xx": {
+      "description": "STM32F469xx devices"
+    },
+    "stm32f479xx": {
+      "description": "STM32F479xx devices"
+    },
+    "with-startup": {
+      "description": "Compile the selected series' startup file(s) into static libraries (CMSIS::Startup<MACRO>)"
+    },
+    "with-system": {
+      "description": "Compile system_stm32f4xx.c into a static library (CMSIS::System)"
+    }
+  }
+}
