@@ -1,9 +1,9 @@
 cmsis-6 provides CMSIS-Core headers and the GIC IRQ controller static library:
 
     find_package(cmsis-6 CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE CMSIS::Core)
+    target_link_libraries(app PRIVATE unofficial::cmsis-6::core)
 
-CMSIS::Core carries the include directory with the core headers from all
+unofficial::cmsis-6::core carries the include directory with the core headers from all
 profiles (core_cm0.h, core_cm3.h, core_cm4.h, core_ca9.h, ..., compiler
 layers cmsis_gcc*.h, and the a-profile irq_ctrl.h/gicv2.h/l1_cache.h).
 Applications select their core by including the matching device header,

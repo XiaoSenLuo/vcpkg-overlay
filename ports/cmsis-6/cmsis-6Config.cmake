@@ -1,14 +1,14 @@
-# cmsis-6 consumer package: provides CMSIS::Core, an imported target for the
+# cmsis-6 consumer package: provides unofficial::cmsis-6::core, an imported target for the
 # CMSIS-Core headers and the GIC IRQ controller static library.
 
 set(CMSIS_6_VERSION "6.4.0")
 
 cmake_path(SET CMSIS_6_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
 
-if(NOT TARGET CMSIS::Core)
-    add_library(CMSIS::Core STATIC IMPORTED)
+if(NOT TARGET unofficial::cmsis-6::core)
+    add_library(unofficial::cmsis-6::core STATIC IMPORTED)
     set_target_properties(
-        CMSIS::Core
+        unofficial::cmsis-6::core
         PROPERTIES
             IMPORTED_LOCATION
                 "${CMSIS_6_PREFIX}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}cmsis-core${CMAKE_STATIC_LIBRARY_SUFFIX}"
