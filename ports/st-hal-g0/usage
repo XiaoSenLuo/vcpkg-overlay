@@ -1,0 +1,26 @@
+st-hal-g0 provides the STM32G0 HAL as one static library per selected series,
+plus the CMSIS device headers (via its cmsis-st-g0 dependency). Select the
+series with a cmsis-st-g0 feature in the consumer manifest:
+
+    "dependencies": [
+        { "name": "cmsis-st-g0", "features": [ "stm32g071xx" ] },
+        "st-hal-g0"
+    ]
+
+    find_package(st-hal-g0 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::g0)
+
+The series feature supplies the series macro (STM32G071xx) through
+unofficial::st::cmsis::g0 — no manual definition is needed.
+
+Applications must:
+  * provide "stm32g0xx_hal_conf.h" — the STM32CubeMX-generated configuration
+    or an edited copy of the bundled template; put its directory on the
+    include path ahead of unofficial::st::hal::g0's include directory
+  * the bundled static library is built against the placeholder (all modules
+    enabled); for a tuned build, compile the HAL sources yourself with your
+    configuration
+
+Per-board MSP/timebase template sources are in <prefix>/src; copy and adapt
+the ones your board needs (STM32CubeMX projects generally generate these
+automatically).

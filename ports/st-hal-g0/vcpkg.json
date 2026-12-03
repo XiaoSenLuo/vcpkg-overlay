@@ -1,0 +1,16 @@
+{
+  "name": "st-hal-g0",
+  "version": "1.4.7",
+  "port-version": 0,
+  "description": "ST STM32G0 Series HAL Drivers: peripheral abstraction layer sources and headers",
+  "homepage": "https://github.com/STMicroelectronics/stm32g0xx_hal_driver",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-st-g0",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ]
+}
