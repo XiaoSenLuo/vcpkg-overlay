@@ -39,8 +39,17 @@ if (-not (Test-Path $vcpkgDefinitions)) {
 # scripts\cmake, the utility-port ones (vcpkg_cmake_*, vcpkg_make_*) in
 # their ports' directories; the repository's own vcpkg-cargo functions
 # round it off. Missing optional sources are skipped.
-$definitionSources = @(
-    $vcpkgDefinitions,
+#
+# gersemi resolves command schemas as (--definitions) > (extensions) >
+# (builtins), so vcpkg_check_features.cmake is left out of the definition
+# files: its plain cmake_parse_arguments schema would shadow the
+# pair-per-line FEATURES formatting from scripts\gersemi-extension.py.
+$gersemiExtension = Join-Path $PSScriptRoot "scripts\gersemi-extension.py"
+$vcpkgCoreDefinitions = Get-ChildItem $vcpkgDefinitions -Filter *.cmake |
+    Where-Object { $_.Name -ne "vcpkg_check_features.cmake" } |
+    Select-Object -ExpandProperty FullName
+
+$definitionSources = $vcpkgCoreDefinitions + @(
     (Join-Path $VcpkgRoot "ports\vcpkg-cmake"),
     (Join-Path $VcpkgRoot "ports\vcpkg-cmake-config"),
     (Join-Path $VcpkgRoot "ports\vcpkg-cmake-get-vars"),
@@ -98,6 +107,8 @@ if ($cmakeFiles.Count -gt 0) {
         "4",
         "--list-expansion",
         "favour-inlining",
+        "--extensions",
+        $gersemiExtension,
         "--definitions",
         $definitionSources,
         "--",
