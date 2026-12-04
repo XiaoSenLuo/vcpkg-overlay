@@ -14,7 +14,6 @@ set(VCPKG_CXX_FLAGS_RELEASE "-Os")
 set(VCPKG_C_FLAGS_DEBUG "-Og")
 set(VCPKG_CXX_FLAGS_DEBUG "-Og")
 
-
 # vcpkg clears the environment for the build processes. Tracked variables
 # enter the ABI hash (changing them rebuilds); ARM_NONE_EABI_* selects the
 # core a port such as cmsis-6 compiles its A-profile sources for.

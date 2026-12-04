@@ -285,7 +285,8 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
         " -ffunction-sections -fdata-sections"
         " -fno-unwind-tables -fno-asynchronous-unwind-tables"
     )
-    string(APPEND _arm_none_eabi_cxx_flags
+    string(
+        APPEND _arm_none_eabi_cxx_flags
         "-fno-exceptions -fno-rtti"
         "-fno-use-cxa-atexit"
         "-fno-threadsafe-statics"
