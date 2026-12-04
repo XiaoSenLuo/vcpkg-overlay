@@ -109,7 +109,6 @@ endif()
 vcpkg_configure_meson(SOURCE_PATH "${SOURCE_PATH}" OPTIONS ${FEATURE_OPTIONS} ${OPTIONS})
 vcpkg_install_meson()
 
-file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug")
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/COPYING.picolibc")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/picolibcConfig.cmake" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

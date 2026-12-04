@@ -12,6 +12,8 @@ if(NOT TARGET unofficial::cmsis-6::core)
         PROPERTIES
             IMPORTED_LOCATION
                 "${CMSIS_6_PREFIX}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}cmsis-core${CMAKE_STATIC_LIBRARY_SUFFIX}"
+            IMPORTED_LOCATION_DEBUG
+                "${CMSIS_6_PREFIX}/debug/lib/${CMAKE_STATIC_LIBRARY_PREFIX}cmsis-core${CMAKE_STATIC_LIBRARY_SUFFIX}"
             INTERFACE_INCLUDE_DIRECTORIES "${CMSIS_6_PREFIX}/include"
     )
 endif()

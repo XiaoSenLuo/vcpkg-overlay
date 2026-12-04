@@ -21,7 +21,9 @@ if(EXISTS "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a" AND NOT TARGET unoffici
     add_library(unofficial::st::cmsis::f4 STATIC IMPORTED)
     set_target_properties(
         unofficial::st::cmsis::f4
-        PROPERTIES IMPORTED_LOCATION "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a"
+        PROPERTIES
+            IMPORTED_LOCATION "${CMSIS_STM32F4_PREFIX}/lib/libcmsis-st-f4.a"
+            IMPORTED_LOCATION_DEBUG "${CMSIS_STM32F4_PREFIX}/debug/lib/libcmsis-st-f4.a"
     )
     target_include_directories(unofficial::st::cmsis::f4 INTERFACE "${CMSIS_STM32F4_PREFIX}/include")
     target_compile_definitions(unofficial::st::cmsis::f4 INTERFACE @SERIES_DEFINES@)

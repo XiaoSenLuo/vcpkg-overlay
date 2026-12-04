@@ -3,9 +3,17 @@ set(VCPKG_CRT_LINKAGE static)
 set(VCPKG_LIBRARY_LINKAGE static)
 
 set(VCPKG_CMAKE_SYSTEM_NAME Generic)
-set(VCPKG_BUILD_TYPE release)
+
+# No VCPKG_BUILD_TYPE pin: ports build debug and release variants, and the
+# consuming project's CMAKE_BUILD_TYPE selects which tree to link
+# (installed\debug for Debug, installed\ for anything else). Optimization
+# flags follow the build type: -Os for release, -Og for debug (debug info
+# -g comes from vcpkg's own debug flag presets).
 set(VCPKG_C_FLAGS_RELEASE "-Os")
 set(VCPKG_CXX_FLAGS_RELEASE "-Os")
+set(VCPKG_C_FLAGS_DEBUG "-Og")
+set(VCPKG_CXX_FLAGS_DEBUG "-Og")
+
 
 # vcpkg clears the environment for the build processes. Tracked variables
 # enter the ABI hash (changing them rebuilds); ARM_NONE_EABI_* selects the

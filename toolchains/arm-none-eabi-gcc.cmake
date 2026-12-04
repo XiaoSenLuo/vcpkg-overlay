@@ -138,7 +138,7 @@ set(ARM_NONE_EABI_FLOAT_ABI "" CACHE STRING "Floating-point ABI, passed as -mflo
 set(ARM_NONE_EABI_INSTRUCTION_SET
     ""
     CACHE STRING
-    "Instruction set: auto (default; thumb when the core supports it), thumb or arm"
+    "Instruction set: auto (default; GCC per-profile default), thumb or arm"
 )
 
 # ARM_NONE_EABI_FPU / ARM_NONE_EABI_FLOAT_ABI accept only values GCC's
@@ -188,8 +188,8 @@ endif()
 set_property(CACHE ARM_NONE_EABI_FPU PROPERTY STRINGS ${_arm_none_eabi_fpu_values})
 set_property(CACHE ARM_NONE_EABI_FLOAT_ABI PROPERTY STRINGS ${_arm_none_eabi_float_abi_values})
 
-# "auto" prefers Thumb (smaller, the usual bare-metal choice) and falls back
-# to ARM for the legacy ARMv4 cores that have no Thumb; thumb/arm force it
+# "auto" (the default) emits no flag and keeps GCC's per-profile default
+# (Thumb on M-profile, ARM on A-profile); thumb/arm force the mode
 set(_arm_none_eabi_instruction_set_values auto thumb arm)
 
 if(ARM_NONE_EABI_INSTRUCTION_SET AND NOT ARM_NONE_EABI_INSTRUCTION_SET IN_LIST _arm_none_eabi_instruction_set_values)
@@ -205,6 +205,7 @@ set(CMAKE_C_COMPILER arm-none-eabi-gcc)
 set(CMAKE_CXX_COMPILER arm-none-eabi-g++)
 set(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
 
+set(CMAKE_CROSSCOMPILING ON CACHE BOOL "Enable cross-compiling")
 # Nothing can be linked before the C library exists, so try-compiles stop at
 # the static library.
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
@@ -244,6 +245,13 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
         VCPKG_LINKER_FLAGS_DEBUG
     )
 
+    if(CMAKE_SYSTEM_PROCESSOR AND NOT CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL CMAKE_SYSTEM_PROCESSOR)
+        message(
+            STATUS
+            "Cross-compiling for target ${VCPKG_TARGET_ARCHITECTURE} (${CMAKE_SYSTEM_PROCESSOR}) on host ${VCPKG_HOST_ARCHITECTURE} (${CMAKE_HOST_SYSTEM_PROCESSOR})."
+        )
+    endif()
+
     set(_arm_none_eabi_flags "")
     if(ARM_NONE_EABI_CPU)
         string(APPEND _arm_none_eabi_flags " -mcpu=${ARM_NONE_EABI_CPU}")
@@ -254,31 +262,15 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     if(ARM_NONE_EABI_FLOAT_ABI)
         string(APPEND _arm_none_eabi_flags " -mfloat-abi=${ARM_NONE_EABI_FLOAT_ABI}")
     endif()
-    # Instruction set: prefer Thumb; the legacy ARMv4 cores without Thumb
-    # fall back to ARM. -mthumb-interwork is accepted by all Thumb-capable
-    # cores (thumb_interwork defaults to disabled) and marks legacy v4T/v5T
-    # code as interworking-safe.
-    set(_arm_none_eabi_no_thumb_cores
-        arm8
-        arm810
-        strongarm
-        strongarm110
-        fa526
-        fa626
-        arm9
-        arm920t
-        arm920
-        arm922t
-        arm940t
-        ep9312
-    )
+    # Instruction set. "auto" (the default) deliberately emits NOTHING and
+    # keeps GCC's per-profile default (Thumb on M-profile, ARM on A-profile):
+    # a flag emitted here leaks through vcpkg's cmake-get-vars into the meson
+    # cross files of bare-metal ports such as picolibc, which manage their own
+    # per-multilib instruction-set flags and break when an extra
+    # -mthumb/-marm is injected. Pass thumb/arm explicitly to override.
     set(_arm_none_eabi_iset "${ARM_NONE_EABI_INSTRUCTION_SET}")
     if(NOT _arm_none_eabi_iset OR _arm_none_eabi_iset STREQUAL "auto")
-        if(ARM_NONE_EABI_CPU IN_LIST _arm_none_eabi_no_thumb_cores)
-            set(_arm_none_eabi_iset "arm")
-        else()
-            set(_arm_none_eabi_iset "thumb")
-        endif()
+        set(_arm_none_eabi_iset "default")
     endif()
     if(_arm_none_eabi_iset STREQUAL "thumb")
         string(APPEND _arm_none_eabi_flags " -mthumb -mthumb-interwork")
@@ -293,14 +285,20 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
         " -ffunction-sections -fdata-sections"
         " -fno-unwind-tables -fno-asynchronous-unwind-tables"
     )
-
+    string(APPEND _arm_none_eabi_cxx_flags
+        "-fno-exceptions -fno-rtti"
+        "-fno-use-cxa-atexit"
+        "-fno-threadsafe-statics"
+        "-Wsuggest-override"
+        "-Wno-register"
+    )
     string(APPEND CMAKE_C_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_C_FLAGS} ")
-    string(APPEND CMAKE_CXX_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_CXX_FLAGS} ")
+    string(APPEND CMAKE_CXX_FLAGS_INIT " ${_arm_none_eabi_cxx_flags} ${_arm_none_eabi_flags} ${VCPKG_CXX_FLAGS} ")
     string(APPEND CMAKE_ASM_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_C_FLAGS} ")
     string(APPEND CMAKE_C_FLAGS_DEBUG_INIT " ${VCPKG_C_FLAGS_DEBUG} ")
-    string(APPEND CMAKE_CXX_FLAGS_DEBUG_INIT " ${VCPKG_CXX_FLAGS_DEBUG} ")
+    string(APPEND CMAKE_CXX_FLAGS_DEBUG_INIT " ${_arm_none_eabi_cxx_flags} ${VCPKG_CXX_FLAGS_DEBUG} ")
     string(APPEND CMAKE_C_FLAGS_RELEASE_INIT " ${VCPKG_C_FLAGS_RELEASE} ")
-    string(APPEND CMAKE_CXX_FLAGS_RELEASE_INIT " ${VCPKG_CXX_FLAGS_RELEASE} ")
+    string(APPEND CMAKE_CXX_FLAGS_RELEASE_INIT " ${_arm_none_eabi_cxx_flags} ${VCPKG_CXX_FLAGS_RELEASE} ")
     string(APPEND CMAKE_EXE_LINKER_FLAGS_INIT " ${VCPKG_LINKER_FLAGS} ")
     # Section garbage collection pairs with -ffunction-sections/
     # -fdata-sections; --check-sections reports overlapping section addresses;

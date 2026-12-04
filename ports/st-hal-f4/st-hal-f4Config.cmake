@@ -20,11 +20,14 @@ if(_st_hal_lib_count GREATER 1)
 endif()
 
 if(_st_hal_libs AND NOT TARGET unofficial::st::hal::f4)
+    # map the release library path to its debug twin for Debug consumers
+    string(REPLACE "/lib/" "/debug/lib/" _st_hal_lib_debug "${_st_hal_libs}")
     add_library(unofficial::st::hal::f4 STATIC IMPORTED)
     set_target_properties(
         unofficial::st::hal::f4
         PROPERTIES
             IMPORTED_LOCATION "${_st_hal_libs}"
+            IMPORTED_LOCATION_DEBUG "${_st_hal_lib_debug}"
             INTERFACE_INCLUDE_DIRECTORIES "${STM32HAL_F4_PREFIX}/include"
             INTERFACE_LINK_LIBRARIES "unofficial::st::cmsis::f4"
     )

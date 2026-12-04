@@ -23,7 +23,9 @@ if(EXISTS "${CMSIS_STM32G0_PREFIX}/lib/libcmsis-st-g0.a" AND NOT TARGET unoffici
     add_library(unofficial::st::cmsis::g0 STATIC IMPORTED)
     set_target_properties(
         unofficial::st::cmsis::g0
-        PROPERTIES IMPORTED_LOCATION "${CMSIS_STM32G0_PREFIX}/lib/libcmsis-st-g0.a"
+        PROPERTIES
+            IMPORTED_LOCATION "${CMSIS_STM32G0_PREFIX}/lib/libcmsis-st-g0.a"
+            IMPORTED_LOCATION_DEBUG "${CMSIS_STM32G0_PREFIX}/debug/lib/libcmsis-st-g0.a"
     )
     target_include_directories(unofficial::st::cmsis::g0 INTERFACE "${CMSIS_STM32G0_PREFIX}/include")
     target_compile_definitions(unofficial::st::cmsis::g0 INTERFACE @SERIES_DEFINES@)
