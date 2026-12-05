@@ -1,0 +1,202 @@
+---
+title: 'Tutorial: Update an existing vcpkg dependency | Microsoft Learn'
+description: This tutorial shows you how to update the version of an existing vcpkg dependency
+canonicalUrl: https://learn.microsoft.com/en-us/vcpkg/produce/update-package-version
+updated_at: 2025-06-27T20:23:00.0000000Z
+platformId: ff266b57-21cb-d175-3ca7-3f3dfcfd8b97
+---
+
+# Tutorial: Update an existing vcpkg dependency
+
+This tutorial guides you on updating the version of an existing vcpkg dependency. We recommend that you read the tutorial on [publishing a library](../get_started/get-started-adding-to-registry) before proceeding.
+
+In this tutorial, you will learn to:
+
+- Create an overlay port
+- Modify the port's version
+- Modify `porfile.cmake`
+- Install your overlay port
+- Update the built-in registry port
+- Open a Pull Request
+
+## Prerequisites
+
+- A terminal
+- vcpkg
+- [Git](https://git-scm.com/downloads)
+- A C++ compiler
+- Completion of the [packaging tutorial](../get_started/get-started-packaging)
+
+## 1 - Create an overlay port
+
+The first step is to create an [overlay port](../concepts/overlay-ports) of the package you want to modify.
+
+### Create a directory to hold your overlay ports
+
+The overlay ports directory can be created in any filesystem location of your choosing. In any step of this tutorial, replace `$OVERLAY_LOCATION` with your chosen location.
+
+::: zone pivot="shell-powershell,shell-cmd"
+
+```console
+mkdir "$OVERLAY_LOCATION"
+```
+
+::: zone-end
+
+::: zone pivot="shell-bash"
+
+```bash
+mkdir "$OVERLAY_LOCATION"
+```
+
+::: zone-end
+
+### Copy the contents of the port into your overlay ports directory
+
+For this tutorial, you'll update the `vcpkg-sample-library` port in the [publishing a package tutorial](../get_started/get-started-adding-to-registry) to a version that has dynamic library support.
+
+::: zone pivot="shell-powershell"
+
+```powershell
+Copy-Item -Path <path/to/vcpkg-sample-library> -Destination "$OVERLAY_LOCATION" -Recurse
+```
+
+::: zone-end
+
+::: zone pivot="shell-cmd"
+
+```console
+xcopy <path/to/vcpkg-sample-library> "$OVERLAY_LOCATION" /E
+```
+
+::: zone-end
+
+::: zone pivot="shell-bash"
+
+```bash
+cp -R <path/to/vcpkg-sample-library> "$OVERLAY_LOCATION"
+```
+
+::: zone-end
+
+## 2 - Modify the ports version
+
+Change the version in `vcpkg.json` to `1.0.1`.
+
+`vcpkg.json`
+
+```json
+{
+  "name": "vcpkg-sample-library",
+  "version": "1.0.1",
+  "description": "A sample C++ library designed to serve as a foundational example for a tutorial on packaging libraries with vcpkg.",
+  "homepage": "https://github.com/MicrosoftDocs/vcpkg-docs/tree/cmake-sample-lib",
+  "license": "MIT",
+  "dependencies": [
+    "fmt",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
+```
+
+## 3 - Modify `portfile.cmake`
+
+### Update the source reference
+
+Sources are typically fetched with `vcpkg_from_...` maintainer functions. The desired source version is identified by options like `REF` or `URLS`. If the option value isn't derived using `${VERSION}` (i.e. the value from the manifest), update the option value with actual git tag, git commit, or download URL.
+
+### Obtain the package SHA512
+
+Run `vcpkg install --overlay-ports=$OVERLAY_LOCATION vcpkg-sample-library`, you will get an error about the SHA512 of the package. Copy the value of the actual hash in your portfile.
+
+Example output:
+
+```Console
+Downloading https://github.com/MicrosoftDocs/vcpkg-docs/archive/1.0.1.tar.gz -> MicrosoftDocs-vcpkg-docs-1.0.1.tar.gz
+Successfully downloaded MicrosoftDocs-vcpkg-docs-1.0.1.tar.gz
+error: failing download because the expected SHA512 was all zeros, please change the expected SHA512 to: fc55ce73b9175bdfedd73d9df1e7ed744de7ee3fd4aa51cafce65ee7bd49e56dc68301843c31d2ba017fd362663c25f53bbf56cfd35dbac09520e39b86bc25b8
+```
+
+### Modify `portfile.cmake`
+
+Update the package's SHA512 with the correct value and make sure to remove the `ONLY_STATIC_LIBRARY` limitation, since the new version of `vcpkg-sample-library` adds support for building it as a dynamic library.
+
+Your `portfile.cmake` file should look similar to:
+
+`portfile.cmake`
+
+```cmake
+vcpkg_from_github(
+    OUT_SOURCE_PATH SOURCE_PATH
+    REPO MicrosoftDocs/vcpkg-docs
+    REF 1.0.1
+    SHA512 fc55ce73b9175bdfedd73d9df1e7ed744de7ee3fd4aa51cafce65ee7bd49e56dc68301843c31d2ba017fd362663c25f53bbf56cfd35dbac09520e39b86bc25b8
+    HEAD_REF cmake-sample-lib
+)
+
+vcpkg_cmake_configure(
+    SOURCE_PATH "${SOURCE_PATH}"
+)
+
+vcpkg_cmake_install()
+
+vcpkg_cmake_config_fixup(PACKAGE_NAME "my_sample_lib")
+
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
+
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
+vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")
+```
+
+## 4 - Install your overlay port
+
+To verify that your port works, run the following command:
+
+`vcpkg install "--overlay-ports=$OVERLAY_LOCATION" vcpkg-sample-library`
+
+## 5 - Update the built-in registry port
+
+### Replace the contents of the port
+
+Replace the contents of `vcpkg-sample-library` in the `ports` directory with your updated files. Then commit your changes by running the following commands in your local clone of the vpckg repository:
+
+```Console
+git checkout -b vcpkg-sample-library-1.0.1
+git add ports/vcpkg-sample-library
+```
+
+### Update the versions database
+
+Run the [`vcpkg x-add-version`] command to update the versions database files.
+
+```Console
+vcpkg x-add-version vcpkg-sample-library
+```
+
+### Push your changes to a fork
+
+Run the following commands to update the versions database and push your changes to your fork of https://github.com/Microsoft/vcpkg.
+
+```Console
+git add versions/.
+git commit -m "Update vcpkg-sample-library to version 1.0.1"
+git push --set-upstream <fork remote> vcpkg-sample-library-1.0.1
+```
+
+## 6 - Open a Pull Request
+
+1. Navigate to your forked repository on GitHub.
+2. Click the "Compare & pull request" button.
+    1. Verify your changes
+    2. Add a descriptive title and comments
+    3. Fill out the [PR review checklist](../contributing/pr-review-checklist)
+3. Click "Create pull request."
+
+That's it! You've successfully updated a port in the vcpkg's curated registry.

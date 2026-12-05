@@ -1,0 +1,83 @@
+---
+title: vcpkg_from_sourceforge | Microsoft Learn
+description: Learn how to use vcpkg_from_sourceforge.
+canonicalUrl: https://learn.microsoft.com/en-us/vcpkg/maintainers/functions/vcpkg_from_sourceforge
+updated_at: 2024-01-29T21:25:00.0000000Z
+platformId: b7b5569e-10b5-52b2-26b7-35ff595d0222
+---
+
+# vcpkg_from_sourceforge
+
+Download and extract an archive from a project from SourceForge.
+
+This function automatically checks a set of SourceForge mirrors. Additional mirrors can be injected through the `VCPKG_SOURCEFORGE_EXTRA_MIRRORS` list variable in the triplet.
+
+## Usage
+
+```cmake
+vcpkg_from_sourceforge(
+    OUT_SOURCE_PATH SOURCE_PATH
+    REPO <cunit/CUnit>
+    [REF <2.1-3>]
+    SHA512 <547b417109332...>
+    FILENAME <CUnit-2.1-3.tar.bz2>
+    [NO_REMOVE_ONE_LEVEL]
+    [PATCHES <patch1.patch> <patch2.patch>...]
+)
+```
+
+## Parameters
+
+### OUT\_SOURCE\_PATH
+
+Specifies the out-variable that will contain the extracted location.
+
+This should be set to `SOURCE_PATH` by convention.
+
+### REPO
+
+The organization or user and repository (optional) on SourceForge.
+
+### REF
+
+A stable version number that will not change contents.
+
+### FILENAME
+
+The local name for the file. Files are shared between ports, so the file may need to be renamed to make it clearly attributed to this port and avoid conflicts.
+
+For example, we can get the download link: [https://sourceforge.net/settings/mirror_choices?projectname=mad&filename=libmad/0.15.1b/libmad-0.15.1b.tar.gz&selected=nchc](https://sourceforge.net/settings/mirror_choices?projectname=mad&amp;filename=libmad/0.15.1b/libmad-0.15.1b.tar.gz&amp;selected=nchc) So the REPO is `mad/libmad`, the REF is `0.15.1b`, and the FILENAME is `libmad-0.15.1b.tar.gz`
+
+For some special links: [https://sourceforge.net/settings/mirror_choices?projectname=soxr&filename=soxr-0.1.3-Source.tar.xz&selected=nchc](https://sourceforge.net/settings/mirror_choices?projectname=soxr&amp;filename=soxr-0.1.3-Source.tar.xz&amp;selected=nchc) The REPO is `soxr`, REF is not exist, and the FILENAME is `soxr-0.1.3-Source.tar.xz`
+
+### SHA512
+
+The SHA512 hash that should match the archive.
+
+This is most easily determined by first setting it to `0`, then trying to build the port. The error message will contain the full hash, which can be copied back into the portfile.
+
+### WORKING\_DIRECTORY
+
+If specified, the archive will be extracted into the working directory instead of `${CURRENT_BUILDTREES_DIR}/src/`.
+
+The archive will still be extracted into a subfolder underneath that directory (`${WORKING_DIRECTORY}/${REF}-${HASH}/`).
+
+### PATCHES
+
+A list of patches to be applied to the extracted sources.
+
+Relative paths are based on the port directory.
+
+### NO\_REMOVE\_ONE\_LEVEL
+
+Specifies that the default removal of the top level folder should not occur.
+
+## Examples
+
+- [cunit](https://github.com/Microsoft/vcpkg/blob/master/ports/cunit/portfile.cmake)
+- [polyclipping](https://github.com/Microsoft/vcpkg/blob/master/ports/polyclipping/portfile.cmake)
+- [tinyfiledialogs](https://github.com/Microsoft/vcpkg/blob/master/ports/tinyfiledialogs/portfile.cmake)
+
+## Source
+
+[scripts/cmake/vcpkg_from_sourceforge.cmake](https://github.com/Microsoft/vcpkg/blob/master/scripts/cmake/vcpkg_from_sourceforge.cmake)
