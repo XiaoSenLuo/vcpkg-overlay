@@ -287,11 +287,11 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     )
     string(
         APPEND _arm_none_eabi_cxx_flags
-        "-fno-exceptions -fno-rtti"
-        "-fno-use-cxa-atexit"
-        "-fno-threadsafe-statics"
-        "-Wsuggest-override"
-        "-Wno-register"
+        " -fno-exceptions -fno-rtti"
+        " -fno-use-cxa-atexit"
+        " -fno-threadsafe-statics"
+        " -Wsuggest-override"
+        " -Wno-register"
     )
     string(APPEND CMAKE_C_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_C_FLAGS} ")
     string(APPEND CMAKE_CXX_FLAGS_INIT " ${_arm_none_eabi_cxx_flags} ${_arm_none_eabi_flags} ${VCPKG_CXX_FLAGS} ")
