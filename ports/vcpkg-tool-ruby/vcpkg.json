@@ -1,0 +1,9 @@
+{
+  "name": "vcpkg-tool-ruby",
+  "version": "3.4.13",
+  "port-version": 0,
+  "description": "Ruby interpreter, RubyInstaller archive edition (host tool)",
+  "homepage": "https://github.com/oneclick/rubyinstaller2",
+  "license": "Ruby AND BSD-3-Clause AND MIT",
+  "supports": "native & windows"
+}

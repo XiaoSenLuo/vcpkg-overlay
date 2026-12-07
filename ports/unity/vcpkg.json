@@ -1,0 +1,26 @@
+{
+  "name": "unity",
+  "version": "2.7.0",
+  "port-version": 0,
+  "description": "Unit testing framework for C",
+  "homepage": "https://github.com/ThrowTheSwitch/Unity",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "fixture": {
+      "description": "Compile Unity with the fixture extension (also enables the memory extension)"
+    },
+    "memory": {
+      "description": "Compile Unity with the memory extension"
+    }
+  }
+}
