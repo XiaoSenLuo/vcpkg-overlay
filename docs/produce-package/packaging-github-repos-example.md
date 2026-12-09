@@ -65,4 +65,3 @@ In the [`ports/`](https://github.com/Microsoft/vcpkg/tree/master/ports) director
 - Non-CMake, custom buildsystem
     - openssl
     - ffmpeg
-    

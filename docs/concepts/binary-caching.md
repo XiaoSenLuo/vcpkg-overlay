@@ -1,38 +1,56 @@
 ---
-title: Asset caching with vcpkg | Microsoft Learn
-description: Use asset caching with vcpkg to mirror your downloaded artifacts, reduce external network reliance and improve build reliability.
-canonicalUrl: https://learn.microsoft.com/en-us/vcpkg/concepts/asset-caching
-updated_at: 2025-03-31T17:52:00.0000000Z
-platformId: 749b5ddc-a659-f2db-c4e2-77f2f177815a
+title: Binary Caching | Microsoft Learn
+description: Reuse binaries built with vcpkg across different projects and machines.
+canonicalUrl: https://learn.microsoft.com/en-us/vcpkg/users/binarycaching
+updated_at: 2025-05-09T17:49:00.0000000Z
+platformId: 5e37d756-5221-f271-f60c-386925436d28
 ---
 
-# Asset caching with vcpkg
+# Binary Caching
 
-Note
+Most ports in the [vcpkg public registry](https://github.com/Microsoft/vcpkg) are built from source. By building from source, vcpkg can ensure maximum compatibility by using the same environment, build-tools, compiler flags, linker flags, and other configurations that you use in your project to build your dependencies.
 
-This section covers an experimental feature of vcpkg which may change or be removed at any time.
+When binary caching is enabled, after each package is built from source, vcpkg creates a **binary package**. Binary packages hold the build-output of a package: binaries, build system integration files, usage documentation, license, and other files. If a later run requires a cached package to be installed, vcpkg determines whether to restore the cached binary package or trigger a build from source.
 
-A fundamental operation of vcpkg is downloading files from the Internet, such as source code archives, tool executables, and source code patches. These files, referred to as **assets**, are obtained through simple file transfers over a network. Each asset has a known SHA512 hash, to check for integrity, before the download begins.
+This way, binary caching reduces the impact of the following downsides of building from source:
 
-Asset caching enables you to set up mirror locations, known as caches, to retrieve these assets. If enabled, vcpkg first tries to fetch assets from known caches. If the asset is unavailable, vcpkg falls back to the original download source. Additionally, vcpkg can save the asset to the cache for future use.
+- **Duplicated effort:** By reducing the number of times a package needs to be built from source.
+- **Long build times:** Restoring a binary package is usually a very fast operation that takes seconds to complete.
 
-The primary goal of asset caching is to minimize reliance on external networks, offering several advantages:
+Binary caching is especially effective in CI scenarios where ephemeral containers or build agents force vcpkg to work with a clean-slate each time. By using a cloud-based binary cache (such as [GitHub Packages](https://docs.github.com/packages) or [Azure DevOps Artifacts](/en-us/azure/devops/artifacts/start-using-azure-artifacts?view=azure-devops&amp;tabs=nuget&amp;preserve-view=true)) you can persist binary packages between runs to ensure maximum speed since rebuilds only happen when you make changes to your dependencies or configuration.
 
-- **Reduced download times and bandwidth usage**: By retrieving assets from a local or nearby cache, builds complete faster and consume less network bandwidth.
-- **Support for air-gapped or offline environments**: Assets can be mirrored in trusted locations, enabling builds in environments without internet access.
-- **Improved reliability and continuity**: Ensures access to critical assets even if third-party hosts modify or remove them, reducing the risk of disruptions.
+Tip
 
-## Configuration
+It is recommended to create a binary cache with read and write permissions for every continuous integration pipeline or workflow. Individual developers should have read-only access to the CI-produced binary cache.
 
-Asset caching is configured via:
+Binary caches can be hosted in a variety of environments. The most basic form of a binary cache is a folder on the local machine or a network file share. Caches can also be stored in any NuGet feed (such as GitHub Packages or Azure DevOps Artifacts), Azure Blob Storage, Google Cloud Storage, and many other services.
 
-- The `X_VCPKG_ASSET_SOURCES` environment variable, or
-- The `--x-asset-sources` command-line option.
+If your CI provider offers a native "caching" function, it is recommended to use both vcpkg binary caching and the native method for the most performant results.
 
-In both cases, the expected value is a semicolon-delimited list of sources. Each source has a specific syntax depending on its storage backend. See the [asset caching reference documentation](../users/assetcaching) to learn how to configure asset caching sources.
+## Reusing a binary cache for development
 
-### Example using Azure Blob Storage
+While not recommended as a binary distribution mechanism, binary caching can be used to reuse build output from multiple systems. For example, developers can use the binary packages produced by a CI run on their local machines. For other methods to reuse and integrate vcpkg-produced binaries, look at [`vcpkg export`](../commands/export).
 
-```PowerShell
-vcpkg install zlib --x-asset-sources="clear;x-azurl,mystorageaccount.blob.core.windows.net,${SAS_TOKEN},readwrite;x-azurl,file:///Z:/vcpkg-cache/assets,,readwrite"
-```
+For example, you can configure a [NuGet feed hosted on Azure Artifacts](../consume/binary-caching-nuget) to accept binary packages built from your CI pipeline and reuse those in a development environment.
+
+You will need to configure your Azure Artifacts feed to [grant read and write permissions to your Azure DevOps pipeline](/en-us/azure/devops/artifacts/feeds/feed-permissions) as well as granting read-only permissions for hosts in your development team.
+
+## Default binary cache
+
+Binary caching is enabled by default with a [`files` provider](../reference/binarycaching#files) at the first valid location of:
+
+- **Windows**
+
+1. `%VCPKG_DEFAULT_BINARY_CACHE%`
+2. `%LOCALAPPDATA%\vcpkg\archives`
+3. `%APPDATA%\vcpkg\archives`
+
+- **Non-Windows**
+
+1. `$VCPKG_DEFAULT_BINARY_CACHE`
+2. `$XDG_CACHE_HOME/vcpkg/archives`
+3. `$HOME/.cache/vcpkg/archives`
+
+Reduced in-tool help is available via `vcpkg help binarycaching`.
+
+Binary Caching only covers binaries you build. To cache source files and prebuilt tools, see [Asset Caching](assetcaching).

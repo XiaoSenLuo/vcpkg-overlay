@@ -1,4 +1,4 @@
-vcpkg_find_acquire_program---
+---
 title: vcpkg_find_acquire_program | Microsoft Learn
 description: Learn how to use vcpkg_find_acquire_program.
 canonicalUrl: https://learn.microsoft.com/en-us/vcpkg/maintainers/functions/vcpkg_find_acquire_program
