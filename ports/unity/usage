@@ -1,0 +1,9 @@
+The package unity provides CMake targets:
+
+    find_package(unity CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unity::framework)
+
+Headers are installed under include/unity and can be included both as
+<unity.h> and <unity/unity.h>. The fixture and memory extensions are
+selected at install time through the port's "fixture" and "memory"
+features (the fixture feature implies the memory extension).
