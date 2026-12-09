@@ -133,8 +133,16 @@ if(ARM_NONE_EABI_CPU AND NOT ARM_NONE_EABI_CPU IN_LIST _arm_none_eabi_cpu_values
 endif()
 
 set_property(CACHE ARM_NONE_EABI_CPU PROPERTY STRINGS ${_arm_none_eabi_cpu_values})
-set(ARM_NONE_EABI_FPU "$ENV{ARM_NONE_EABI_FPU}" CACHE STRING "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)")
-set(ARM_NONE_EABI_FLOAT_ABI "$ENV{ARM_NONE_EABI_FLOAT_ABI}" CACHE STRING "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)")
+set(ARM_NONE_EABI_FPU
+    "$ENV{ARM_NONE_EABI_FPU}"
+    CACHE STRING
+    "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)"
+)
+set(ARM_NONE_EABI_FLOAT_ABI
+    "$ENV{ARM_NONE_EABI_FLOAT_ABI}"
+    CACHE STRING
+    "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)"
+)
 set(ARM_NONE_EABI_INSTRUCTION_SET
     "$ENV{ARM_NONE_EABI_INSTRUCTION_SET}"
     CACHE STRING
@@ -262,7 +270,10 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     if(ARM_NONE_EABI_FLOAT_ABI)
         string(APPEND _arm_none_eabi_flags " -mfloat-abi=${ARM_NONE_EABI_FLOAT_ABI}")
     endif()
-    message(STATUS "cross-compiling, ARM_NONE_EABI_CPU: ${ARM_NONE_EABI_CPU}, ARM_NONE_EABI_FPU: ${ARM_NONE_EABI_FPU}, ARM_NONE_EABI_FLOAT_ABI: ${ARM_NONE_EABI_FLOAT_ABI}")
+    message(
+        STATUS
+        "cross-compiling, ARM_NONE_EABI_CPU: ${ARM_NONE_EABI_CPU}, ARM_NONE_EABI_FPU: ${ARM_NONE_EABI_FPU}, ARM_NONE_EABI_FLOAT_ABI: ${ARM_NONE_EABI_FLOAT_ABI}"
+    )
     # Instruction set. "auto" (the default) deliberately emits NOTHING and
     # keeps GCC's per-profile default (Thumb on M-profile, ARM on A-profile):
     # a flag emitted here leaks through vcpkg's cmake-get-vars into the meson
