@@ -13,7 +13,7 @@ find_package(cmsis-st-g0 CONFIG REQUIRED)
 
 # the target core/fpu/abi come from ARM_NONE_EABI_CPU/FPU/FLOAT_ABI via the
 # portfile (vcpkg passes them through the environment for port builds)
-set(ST_HAL_CPU "cortex-m0" CACHE STRING "Target core (from ARM_NONE_EABI_CPU)")
+set(ST_HAL_CPU "cortex-m0plus" CACHE STRING "Target core (from ARM_NONE_EABI_CPU)")
 set(ST_HAL_FPU "auto" CACHE STRING "Floating-point unit (from ARM_NONE_EABI_FPU)")
 set(ST_HAL_FLOAT_ABI "" CACHE STRING "Floating-point ABI (from ARM_NONE_EABI_FLOAT_ABI)")
 
