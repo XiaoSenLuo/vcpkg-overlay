@@ -48,6 +48,7 @@ if(NOT TARGET unofficial::picolibc)
             "-nostdlib"
             "-nostartfiles"
     )
+    target_include_directories(unofficial::picolibc INTERFACE "${PICOLIBC_PREFIX}/include")
     # libc and the libm stub come from picolibc and are found through the
     # specs search paths; libgcc comes from the toolchain. No startup code and
     # no OS interface are linked: real SDKs provide both (their own CRT and a
