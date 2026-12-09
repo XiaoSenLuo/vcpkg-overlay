@@ -62,7 +62,7 @@ set(_tx_arch_map
 )
 set(THREADX_ARCH "")
 
-if(NOT DEFINED ENV{ARM_NONE_EABI_CPU} OR "$ENV{ARM_NONE_EABI_CPU}" STREQUAL "")
+if(NOT DEFINED ARM_NONE_EABI_CPU OR "${ARM_NONE_EABI_CPU}" STREQUAL "")
     message(
         FATAL_ERROR
         "threadx needs ARM_NONE_EABI_CPU in the environment (triplet VCPKG_ENV_PASSTHROUGH) to infer THREADX_ARCH"
@@ -73,7 +73,7 @@ foreach(_pair IN LISTS _tx_arch_map)
     string(REPLACE "=>" ";" _kv "${_pair}")
     list(GET _kv 0 _cpu)
     list(GET _kv 1 _arch)
-    if("$ENV{ARM_NONE_EABI_CPU}" STREQUAL "${_cpu}")
+    if("${ARM_NONE_EABI_CPU}" STREQUAL "${_cpu}")
         set(THREADX_ARCH "${_arch}")
         break()
     endif()
@@ -86,7 +86,7 @@ unset(_arch)
 if(THREADX_ARCH STREQUAL "")
     message(
         FATAL_ERROR
-        "ARM_NONE_EABI_CPU '$ENV{ARM_NONE_EABI_CPU}' has no ThreadX gnu port; valid cores: cortex-m0/m0plus/m1/m23/m3/m33/m4/m52/m55/m7/m85, cortex-r4/r5/r52, cortex-a5..a78 (gnu ports), arm926ej-s, arm1136*/arm1176*"
+        "ARM_NONE_EABI_CPU '${ARM_NONE_EABI_CPU}' has no ThreadX gnu port; valid cores: cortex-m0/m0plus/m1/m23/m3/m33/m4/m52/m55/m7/m85, cortex-r4/r5/r52, cortex-a5..a78 (gnu ports), arm926ej-s, arm1136*/arm1176*"
     )
 endif()
 
