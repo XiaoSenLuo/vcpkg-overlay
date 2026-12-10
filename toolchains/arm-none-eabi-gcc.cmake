@@ -7,7 +7,6 @@
 set(CMAKE_SYSTEM_NAME Generic CACHE STRING "")
 set(CMAKE_SYSTEM_PROCESSOR arm CACHE STRING "")
 
-
 include(${CMAKE_CURRENT_LIST_DIR}/arm-none-eabi-config.cmake)
 
 set(CMAKE_C_COMPILER arm-none-eabi-gcc)
@@ -62,6 +61,10 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     endif()
 
     set(_arm_none_eabi_flags "")
+    set(_arm_none_eabi_c_flags "")
+    set(_arm_none_eabi_cxx_flags "")
+    set(_arm_none_eabi_asm_flags "")
+    set(_arm_none_eabi_link_flags "")
     if(ARM_NONE_EABI_CPU)
         string(APPEND _arm_none_eabi_flags " -mcpu=${ARM_NONE_EABI_CPU}")
     endif()
@@ -95,29 +98,43 @@ if(NOT _VCPKG_ARM_NONE_EABI_TOOLCHAIN)
     # unwind tables (bare-metal images carry no unwinder).
     string(
         APPEND _arm_none_eabi_flags
-        " -ffunction-sections -fdata-sections"
-        " -fno-unwind-tables -fno-asynchronous-unwind-tables"
+        " -ffunction-sections"
+        " -fdata-sections"
+        " -fno-unwind-tables"
+        " -fno-asynchronous-unwind-tables"
     )
+    string(APPEND _arm_none_eabi_c_flags " -std=gnu11")
     string(
         APPEND _arm_none_eabi_cxx_flags
-        " -fno-exceptions -fno-rtti"
+        " -fno-exceptions"
+        " -fno-rtti"
         " -fno-use-cxa-atexit"
         " -fno-threadsafe-statics"
         " -Wsuggest-override"
         " -Wno-register"
     )
-    string(APPEND CMAKE_C_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_C_FLAGS} ")
-    string(APPEND CMAKE_CXX_FLAGS_INIT " ${_arm_none_eabi_cxx_flags} ${_arm_none_eabi_flags} ${VCPKG_CXX_FLAGS} ")
-    string(APPEND CMAKE_ASM_FLAGS_INIT " ${_arm_none_eabi_flags} ${VCPKG_C_FLAGS} ")
+    string(APPEND _arm_none_eabi_asm_flags " -x assembler-with-cpp" " -MMD -MP")
+    string(
+        APPEND _arm_none_eabi_link_flags
+        " -Wl,--gc-sections"
+        " -Wl,--check-sections"
+        " -Wl,--build-id=none"
+        " -Wl,--print-memory-usage"
+    )
+
+    string(APPEND CMAKE_C_FLAGS_INIT " ${_arm_none_eabi_flags} ${_arm_none_eabi_c_flags} ${VCPKG_C_FLAGS} ")
+    string(APPEND CMAKE_CXX_FLAGS_INIT " ${_arm_none_eabi_flags} ${_arm_none_eabi_cxx_flags} ${VCPKG_CXX_FLAGS} ")
+    string(APPEND CMAKE_ASM_FLAGS_INIT " ${_arm_none_eabi_flags} ${_arm_none_eabi_asm_flags} ${VCPKG_C_FLAGS} ")
     string(APPEND CMAKE_C_FLAGS_DEBUG_INIT " ${VCPKG_C_FLAGS_DEBUG} ")
-    string(APPEND CMAKE_CXX_FLAGS_DEBUG_INIT " ${_arm_none_eabi_cxx_flags} ${VCPKG_CXX_FLAGS_DEBUG} ")
+    string(APPEND CMAKE_CXX_FLAGS_DEBUG_INIT " ${VCPKG_CXX_FLAGS_DEBUG} ")
     string(APPEND CMAKE_C_FLAGS_RELEASE_INIT " ${VCPKG_C_FLAGS_RELEASE} ")
-    string(APPEND CMAKE_CXX_FLAGS_RELEASE_INIT " ${_arm_none_eabi_cxx_flags} ${VCPKG_CXX_FLAGS_RELEASE} ")
+    string(APPEND CMAKE_CXX_FLAGS_RELEASE_INIT " ${VCPKG_CXX_FLAGS_RELEASE} ")
     string(APPEND CMAKE_EXE_LINKER_FLAGS_INIT " ${VCPKG_LINKER_FLAGS} ")
     # Section garbage collection pairs with -ffunction-sections/
     # -fdata-sections; --check-sections reports overlapping section addresses;
     # --build-id=none omits the build-id note section.
-    string(APPEND CMAKE_EXE_LINKER_FLAGS_INIT " -Wl,--gc-sections -Wl,--check-sections -Wl,--build-id=none ")
+
+    string(APPEND CMAKE_EXE_LINKER_FLAGS_INIT " ${_arm_none_eabi_link_flags}")
     string(APPEND CMAKE_SHARED_LINKER_FLAGS_INIT " ${VCPKG_LINKER_FLAGS} ")
     string(APPEND CMAKE_MODULE_LINKER_FLAGS_INIT " ${VCPKG_LINKER_FLAGS} ")
     string(APPEND CMAKE_EXE_LINKER_FLAGS_DEBUG_INIT " ${VCPKG_LINKER_FLAGS_DEBUG} ")
