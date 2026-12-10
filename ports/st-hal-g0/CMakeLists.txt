@@ -1,63 +1,51 @@
-# stm32g0xx_hal_driver has no upstream build system; this file builds the HAL
-# sources into static libraries. The series macro (STM32G071xx etc.) comes
-# from unofficial::st::cmsis::g0's interface compile definitions (cmsis-st-g0 feature),
-# together with the CMSIS device/core include paths. stm32g0xx_hal_conf.h is
-# provided by the application (build placeholder delegates to the template).
+# stm32g0xx_hal_driver has no upstream build system; this file builds the
+# HAL sources into a single static library. The device macros and the CMSIS
+# device/core headers come in transitively from unofficial::st::cmsis::g0 —
+# every series feature selected there may coexist, one macro set of objects
+# serves them all. The export uses the standard CMake package config
+# machinery: install(EXPORT) generates the targets file with one import
+# location per configuration, which vcpkg's Release and Debug build passes
+# populate separately and vcpkg_cmake_config_fixup merges into a single
+# multi-config package under share/<port>/.
 
 cmake_minimum_required(VERSION 3.20)
 project(st-hal-g0 VERSION 1.4.7 LANGUAGES C)
 
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
 find_package(cmsis-st-g0 CONFIG REQUIRED)
-
-# the target core/fpu/abi come from ARM_NONE_EABI_CPU/FPU/FLOAT_ABI via the
-# portfile (vcpkg passes them through the environment for port builds)
-set(ST_HAL_CPU "cortex-m0plus" CACHE STRING "Target core (from ARM_NONE_EABI_CPU)")
-set(ST_HAL_FPU "auto" CACHE STRING "Floating-point unit (from ARM_NONE_EABI_FPU)")
-set(ST_HAL_FLOAT_ABI "" CACHE STRING "Floating-point ABI (from ARM_NONE_EABI_FLOAT_ABI)")
-
-# one HAL library per series selected on cmsis-st-g0; unofficial::st::cmsis::g0 carries
-# the series macro (-DSTM32G071xx) and the device/CMSIS include paths
-if(NOT CMSIS_ST_G0_SERIES)
-    message(
-        FATAL_ERROR
-        "st-hal-g0 needs at least one STM32G0 series feature selected on the cmsis-st-g0 dependency (e.g. stm32g071xx)"
-    )
-endif()
 
 file(GLOB HAL_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.c")
 list(FILTER HAL_SOURCES EXCLUDE REGEX "_template")
 
-foreach(_series IN LISTS CMSIS_ST_G0_SERIES)
-    add_library(stm32g0-hal-${_series} STATIC ${HAL_SOURCES})
-    target_include_directories(
-        stm32g0-hal-${_series}
-        PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/Inc"
-    )
-    target_link_libraries(stm32g0-hal-${_series} PRIVATE unofficial::st::cmsis::g0)
-    # Thumb on the selected core, with the floating-point ABI the consumer
-    # chose (the CMSIS compiler layer dispatches on the architecture and the
-    # float-ABI tags must match the consumer's objects)
-    set(_st_hal_cpu_flags "")
-    if(ST_HAL_CPU)
-        list(APPEND _st_hal_cpu_flags "-mcpu=${ST_HAL_CPU}")
-    endif()
-    if(ST_HAL_FPU)
-        list(APPEND _st_hal_cpu_flags "-mfpu=${ST_HAL_FPU}")
-    endif()
-    if(ST_HAL_FLOAT_ABI)
-        list(APPEND _st_hal_cpu_flags "-mfloat-abi=${ST_HAL_FLOAT_ABI}")
-    endif()
-    target_compile_options(stm32g0-hal-${_series} PRIVATE ${_st_hal_cpu_flags} "-mthumb")
-    if(USE_HAL_DRIVER)
-        target_compile_definitions(stm32g0-hal-${_series} PUBLIC USE_FULL_LL_DRIVER)
-    endif()
-    if(USE_FULL_LL_DRIVER)
-        target_compile_definitions(stm32g0-hal-${_series} PUBLIC USE_FULL_LL_DRIVER)
-    endif()
-    install(TARGETS stm32g0-hal-${_series} ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
-endforeach()
+add_library(st-hal-g0 STATIC ${HAL_SOURCES})
+target_include_directories(
+    st-hal-g0
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Inc> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+# the delegating stm32g0xx_hal_conf.h placeholder sits next to this file
+# (the portfile copies it); it is build-only, the application's own
+# configuration must win on the consumer side
+target_include_directories(st-hal-g0 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(st-hal-g0 PUBLIC unofficial::st::cmsis::g0)
+# USE_HAL_DRIVER pulls in the HAL configuration header, USE_FULL_LL_DRIVER
+# enables the LL headers — both ride on the target for consumers
+target_compile_definitions(st-hal-g0 PUBLIC USE_HAL_DRIVER USE_FULL_LL_DRIVER)
+
+set(_st_hal_cpu_flags "")
+if(ST_HAL_CPU)
+    list(APPEND _st_hal_cpu_flags "-mcpu=${ST_HAL_CPU}")
+endif()
+if(ST_HAL_FPU)
+    list(APPEND _st_hal_cpu_flags "-mfpu=${ST_HAL_FPU}")
+endif()
+if(ST_HAL_FLOAT_ABI)
+    list(APPEND _st_hal_cpu_flags "-mfloat-abi=${ST_HAL_FLOAT_ABI}")
+endif()
+target_compile_options(st-hal-g0 PRIVATE ${_st_hal_cpu_flags} "-mthumb")
+
+set_target_properties(st-hal-g0 PROPERTIES EXPORT_NAME "hal::g0")
 
 install(
     DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Inc/"
@@ -67,6 +55,42 @@ install(
     PATTERN "*_template.h" EXCLUDE
 )
 
-# the timebase/MSP templates are copied for the consumer to adapt per board
+# per-board MSP/timebase templates for the consumer to adapt
 file(GLOB HAL_TEMPLATES "${CMAKE_CURRENT_SOURCE_DIR}/Src/*_template.c")
 install(FILES ${HAL_TEMPLATES} DESTINATION "${CMAKE_INSTALL_PREFIX}/src")
+
+set(_st_hal_g0_cmakedir "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}")
+
+install(
+    TARGETS st-hal-g0
+    EXPORT st-hal-g0-targets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+)
+
+install(
+    EXPORT st-hal-g0-targets
+    FILE st-hal-g0-targets.cmake
+    NAMESPACE unofficial::st::
+    DESTINATION "${_st_hal_g0_cmakedir}"
+)
+
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/${PROJECT_NAME}Config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    INSTALL_DESTINATION "${_st_hal_g0_cmakedir}"
+)
+
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+
+install(
+    FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+    DESTINATION "${_st_hal_g0_cmakedir}"
+)

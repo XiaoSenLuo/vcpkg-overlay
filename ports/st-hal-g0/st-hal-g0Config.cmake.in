@@ -1,0 +1,19 @@
+# st-hal-g0 consumer package: provides unofficial::st::hal::g0 — the STM32G0
+# HAL static library with one import location per configuration. Device
+# macros and the CMSIS device/core headers flow in through the target's
+# unofficial::st::cmsis::g0 link dependency; USE_HAL_DRIVER and
+# USE_FULL_LL_DRIVER ride on the target itself.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(cmsis-st-g0 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/st-hal-g0-targets.cmake")
+
+set(ST_HAL_G0_VERSION "@PROJECT_VERSION@")
+
+# per-board MSP/timebase template sources for consumer-side adaptation
+set(ST_HAL_G0_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(st-hal-g0)

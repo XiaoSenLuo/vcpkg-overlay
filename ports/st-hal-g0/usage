@@ -1,6 +1,6 @@
-st-hal-g0 provides the STM32G0 HAL as one static library per selected series,
-plus the CMSIS device headers (via its cmsis-st-g0 dependency). Select the
-series with a cmsis-st-g0 feature in the consumer manifest:
+st-hal-g0 provides the STM32G0 HAL as a single static library, plus the CMSIS
+device headers (via its cmsis-st-g0 dependency). Select the series with a
+cmsis-st-g0 feature in the consumer manifest:
 
     "dependencies": [
         { "name": "cmsis-st-g0", "features": [ "stm32g071xx" ] },
@@ -11,16 +11,13 @@ series with a cmsis-st-g0 feature in the consumer manifest:
     target_link_libraries(app PRIVATE unofficial::st::hal::g0)
 
 The series feature supplies the series macro (STM32G071xx) through
-unofficial::st::cmsis::g0 — no manual definition is needed.
+unofficial::st::cmsis::g0 — no manual definition is needed, and several
+series features may coexist. USE_HAL_DRIVER / USE_FULL_LL_DRIVER are
+attached to the target.
 
-Applications must:
-  * provide "stm32g0xx_hal_conf.h" — the STM32CubeMX-generated configuration
-    or an edited copy of the bundled template; put its directory on the
-    include path ahead of unofficial::st::hal::g0's include directory
-  * the bundled static library is built against the placeholder (all modules
-    enabled); for a tuned build, compile the HAL sources yourself with your
-    configuration
-
-Per-board MSP/timebase template sources are in <prefix>/src; copy and adapt
-the ones your board needs (STM32CubeMX projects generally generate these
-automatically).
+Applications must provide "stm32g0xx_hal_conf.h" — the STM32CubeMX-generated
+configuration or an edited copy of the bundled template; put its directory on
+the include path ahead of unofficial::st::hal::g0's include directory. The
+bundled library is built against the placeholder (all modules enabled); for a
+tuned build, compile the HAL sources yourself. Per-board MSP/timebase
+templates are in ST_HAL_G0_SRC_DIR (<prefix>/src).
