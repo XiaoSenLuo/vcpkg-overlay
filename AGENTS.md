@@ -64,6 +64,7 @@ Condensed from `docs/concepts/maintainer-guide.md`, `docs/concepts/*`, `docs/ref
 - Required: `name`, one version field, `description`. Recommended: `homepage`, `license` (SPDX expression), `supports` (platform expression).
 - Dependency object fields: `name`; `host: true` for anything that must run at build time (tools, code generators, helper ports); `default-features: false` — expected on nearly every inter-port dependency, pulling in only what is explicitly needed; `features` (optionally `platform`-gated); `platform`; `version>=` only for documented incompatibilities (`#n` suffix = minimum port-version).
 - Features are additive and non-exclusive. Never use a feature to choose between mutually exclusive backends — pick one and let overlays handle the rest.
+- Never use a feature as a parameter-passing mechanism. The triplet carries build configuration; a feature carries optional functionality and the dependencies that functionality needs.
 - `default-features` provides baseline functionality only; features adding new API stay off by default. Disabling a *transitive* dependency's defaults requires making it a **direct** dependency with `"default-features": false` (classic mode: `[core]`).
 - Platform expressions: operators `!`, `&`/`and`, `|`/`,` (the word `or` is invalid, `and` is valid); identifiers include `x86 x64 arm32 arm64 arm64ec wasm32`, `windows mingw uwp linux android osx ios`, and `static` `staticcrt` `native` (`native` = `VCPKG_CROSSCOMPILING` false).
 
