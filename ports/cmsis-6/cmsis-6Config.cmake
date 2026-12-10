@@ -3,7 +3,7 @@
 
 set(CMSIS_6_VERSION "6.4.0")
 
-cmake_path(SET CMSIS_6_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+get_filename_component(CMSIS_6_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 
 if(NOT TARGET unofficial::cmsis-6::core)
     add_library(unofficial::cmsis-6::core STATIC IMPORTED)

@@ -6,7 +6,8 @@
 include_guard(GLOBAL)
 include(SelectLibraryConfigurations)
 
-cmake_path(SET THREADX_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+get_filename_component(THREADX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
 find_path(threadx_INCLUDE_DIR tx_api.h PATHS "${THREADX_PREFIX}/include" NO_DEFAULT_PATH)
 find_library(threadx_LIBRARY_RELEASE NAMES threadx PATHS "${THREADX_PREFIX}/lib" NO_DEFAULT_PATH)
 find_library(threadx_LIBRARY_DEBUG NAMES threadxd threadx PATHS "${THREADX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
