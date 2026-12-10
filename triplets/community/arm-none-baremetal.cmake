@@ -4,16 +4,6 @@ set(VCPKG_LIBRARY_LINKAGE static)
 
 set(VCPKG_CMAKE_SYSTEM_NAME Generic)
 
-# No VCPKG_BUILD_TYPE pin: ports build debug and release variants, and the
-# consuming project's CMAKE_BUILD_TYPE selects which tree to link
-# (installed\debug for Debug, installed\ for anything else). Optimization
-# flags follow the build type: -Os for release, -Og for debug (debug info
-# -g comes from vcpkg's own debug flag presets).
-set(VCPKG_C_FLAGS_RELEASE "-Os")
-set(VCPKG_CXX_FLAGS_RELEASE "-Os")
-set(VCPKG_C_FLAGS_DEBUG "-Og")
-set(VCPKG_CXX_FLAGS_DEBUG "-Og")
-
 # vcpkg clears the environment for the build processes. Tracked variables
 # enter the ABI hash (changing them rebuilds); ARM_NONE_EABI_* selects the
 # core a port such as cmsis-6 compiles its A-profile sources for.
@@ -23,9 +13,16 @@ if(NOT DEFINED ENV{VCPKG_ROOT})
     message(FATAL_ERROR "not defined environment variable: VCPKG_ROOT")
 endif()
 
+cmake_path(SET _OVERLAY_DIR NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+
+include(${_OVERLAY_DIR}/toolchains/arm-none-eabi-config.cmake)
+
+set(VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eabi-config.cmake")
+
 if(NOT DEFINED VCPKG_CHAINLOAD_TOOLCHAIN_FILE)
-    set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE $ENV{VCPKG_ROOT}/scripts/toolchains/arm-none-eabi-gcc.cmake)
+    set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.cmake")
 endif()
+list(APPEND VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.cmake")
 
 # Optional: narrow the picolibc multilib build. Both are CMake lists of
 # multilib directory names as printed by "arm-none-eabi-gcc --print-multi-lib";
@@ -36,5 +33,8 @@ endif()
 # Nothing can be linked against a C library before picolibc is built, so meson
 # must not sanity-check the compiler by linking a test program.
 if(NOT DEFINED VCPKG_MESON_CROSS_FILE)
-    set(VCPKG_MESON_CROSS_FILE $ENV{VCPKG_ROOT}/scripts/toolchains/arm-none-eabi-gcc.meson-cross.txt)
+    set(VCPKG_MESON_CROSS_FILE "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.meson-cross.txt")
 endif()
+list(APPEND VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.meson-cross.txt")
+
+unset(_OVERLAY_DIR)
