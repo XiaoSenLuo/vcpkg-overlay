@@ -1,7 +1,7 @@
 {
   "name": "cmsis-st-g0",
   "version": "1.4.5",
-  "port-version": 0,
+  "port-version": 1,
   "description": "ST STM32G0 Series CMSIS Device: device headers, system and startup templates",
   "homepage": "https://github.com/STMicroelectronics/cmsis_device_g0",
   "license": "Apache-2.0",
