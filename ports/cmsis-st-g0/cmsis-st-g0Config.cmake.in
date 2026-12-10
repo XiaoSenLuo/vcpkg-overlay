@@ -1,42 +1,21 @@
-# cmsis-st-g0 consumer package: provides unofficial::st::cmsis::g0 — with the
-# with-system/with-startup features a static library carrying the device
-# headers, system source and startup file of the selected series, otherwise
-# a header-only interface target — and exposes the installed template
-# sources (system/startup) via CMSIS_STM32G0_SRC_DIR.
+# cmsis-st-g0 consumer package: provides unofficial::st::cmsis::g0 — a
+# header-only interface target, or with the with-system / with-startup
+# features the compiled static library (system/startup objects of the
+# selected series) with one import location per configuration. The target,
+# its series compile definitions and its cmsis-6 dependency all come from
+# the generated cmsis-st-g0-targets.cmake; this file only wires up the
+# dependency, the targets and the auxiliary variables.
+
+@PACKAGE_INIT@
 
 include(CMakeFindDependencyMacro)
-set(CMSIS_ST_G0_VERSION "@VERSION@")
-
-cmake_path(SET CMSIS_STM32G0_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
-set(CMSIS_STM32G0_SRC_DIR "${CMSIS_STM32G0_PREFIX}/src")
-
-# STM32G0 series features selected in the consumer manifest (e.g.
-# stm32g071xx); st-hal-g0 builds one HAL library per entry
-set(CMSIS_ST_G0_SERIES "@SERIES_LIST@")
-
-# the device headers need the CMSIS core headers (core_cm0plus.h) from cmsis-6
 find_dependency(cmsis-6 CONFIG)
 
-# with-system / with-startup features: the single compiled cmsis-st-g0
-# library (startup and/or system objects of the selected series)
-if(EXISTS "${CMSIS_STM32G0_PREFIX}/lib/libcmsis-st-g0.a" AND NOT TARGET unofficial::st::cmsis::g0)
-    add_library(unofficial::st::cmsis::g0 STATIC IMPORTED)
-    set_target_properties(
-        unofficial::st::cmsis::g0
-        PROPERTIES
-            IMPORTED_LOCATION "${CMSIS_STM32G0_PREFIX}/lib/libcmsis-st-g0.a"
-            IMPORTED_LOCATION_DEBUG "${CMSIS_STM32G0_PREFIX}/debug/lib/libcmsis-st-g0.a"
-    )
-    target_include_directories(unofficial::st::cmsis::g0 INTERFACE "${CMSIS_STM32G0_PREFIX}/include")
-    target_compile_definitions(unofficial::st::cmsis::g0 INTERFACE @SERIES_DEFINES@)
-    target_link_libraries(unofficial::st::cmsis::g0 INTERFACE unofficial::cmsis-6::core)
-else()
-    if(NOT TARGET unofficial::st::cmsis::g0)
-        add_library(unofficial::st::cmsis::g0 INTERFACE IMPORTED)
-        target_include_directories(unofficial::st::cmsis::g0 INTERFACE "${CMSIS_STM32G0_PREFIX}/include")
-        target_link_libraries(unofficial::st::cmsis::g0 INTERFACE unofficial::cmsis-6::core)
-        target_compile_definitions(unofficial::st::cmsis::g0 INTERFACE @SERIES_DEFINES@)
-    endif()
-endif()
+include("${CMAKE_CURRENT_LIST_DIR}/cmsis-st-g0-targets.cmake")
 
-set(CMSIS_ST_G0_FOUND TRUE)
+set(CMSIS_ST_G0_VERSION "@PROJECT_VERSION@")
+
+# system/startup template sources for consumer-side builds
+set(CMSIS_STM32G0_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(cmsis-st-g0)
