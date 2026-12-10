@@ -1,7 +1,7 @@
 {
   "name": "cmsis-6",
   "version": "6.4.0",
-  "port-version": 0,
+  "port-version": 1,
   "description": "Arm CMSIS-Core (CMSIS_6): core headers for Cortex-M/A/R and the GIC interrupt controller source",
   "homepage": "https://github.com/ARM-software/CMSIS_6",
   "license": "Apache-2.0",
