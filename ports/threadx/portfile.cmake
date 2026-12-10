@@ -153,6 +153,12 @@ else()
     configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
 endif()
 
+set(_tx_option "")
+if(DEFINED TX_CUSTOM_PORT AND EXISTS "${TX_CUSTOM_PORT}")
+    file(COPY "${TX_CUSTOM_PORT}" DESTINATION "${SOURCE_PATH}/custom_port")
+    string(APPEND _tx_option "-DTHREADX_CUSTOM_PORT=custom_port")
+endif()
+
 if(THREADX_SMP)
     set(THREADX_PORT_DIR "ports_smp/${THREADX_ARCH}_smp")
 else()
@@ -172,6 +178,7 @@ vcpkg_cmake_configure(
         "-DTHREADX_ARCH=${THREADX_ARCH}"
         "-DTHREADX_TOOLCHAIN=gnu"
         "-DTX_USER_FILE=${CURRENT_BUILDTREES_DIR}/tx_user.h"
+        ${_tx_option}
 )
 
 vcpkg_cmake_install()
