@@ -17,13 +17,8 @@ set(VCPKG_CXX_FLAGS_DEBUG "-Og")
 # vcpkg clears the environment for the build processes. Tracked variables
 # enter the ABI hash (changing them rebuilds); ARM_NONE_EABI_* selects the
 # core a port such as cmsis-6 compiles its A-profile sources for.
-set(VCPKG_ENV_PASSTHROUGH ARM_NONE_EABI_CPU ARM_NONE_EABI_FPU ARM_NONE_EABI_FLOAT_ABI)
 set(VCPKG_ENV_PASSTHROUGH_UNTRACKED VCPKG_ROOT PATH)
 
-message(
-    STATUS
-    "baremetal: ARM_NONE_EABI_CPU: $ENV{ARM_NONE_EABI_CPU}, ARM_NONE_EABI_FPU: $ENV{ARM_NONE_EABI_FPU}, ARM_NONE_EABI_FLOAT_ABI: $ENV{ARM_NONE_EABI_FLOAT_ABI}"
-)
 if(NOT DEFINED ENV{VCPKG_ROOT})
     message(FATAL_ERROR "not defined environment variable: VCPKG_ROOT")
 endif()
