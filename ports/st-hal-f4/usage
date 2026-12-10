@@ -1,6 +1,6 @@
-st-hal-f4 provides the STM32F4 HAL as one static library per selected series,
-plus the CMSIS device headers (via its cmsis-st-f4 dependency). Select the
-series with a cmsis-st-f4 feature in the consumer manifest:
+st-hal-f4 provides the STM32F4 HAL as a single static library, plus the CMSIS
+device headers (via its cmsis-st-f4 dependency). Select the series with a
+cmsis-st-f4 feature in the consumer manifest:
 
     "dependencies": [
         { "name": "cmsis-st-f4", "features": [ "stm32f407xx" ] },
@@ -11,16 +11,15 @@ series with a cmsis-st-f4 feature in the consumer manifest:
     target_link_libraries(app PRIVATE unofficial::st::hal::f4)
 
 The series feature supplies the series macro (STM32F407xx) through
-unofficial::st::cmsis::f4 — no manual definition is needed.
+unofficial::st::cmsis::f4 — no manual definition is needed. Select exactly
+one series: the device header chain picks a single device header, and a
+mixed selection can lack peripherals of the higher series (e.g. SAI on
+STM32F446 vs STM32F407 fails to compile). USE_HAL_DRIVER / USE_FULL_LL_DRIVER
+are attached to the target.
 
-Applications must:
-  * provide "stm32f4xx_hal_conf.h" — the STM32CubeMX-generated configuration
-    or an edited copy of the bundled template; put its directory on the
-    include path ahead of unofficial::st::hal::f4's include directory
-  * the bundled static library is built against the placeholder (all modules
-    enabled); for a tuned build, compile the HAL sources yourself with your
-    configuration
-
-Per-board MSP/timebase template sources are in <prefix>/src; copy and adapt
-the ones your board needs (STM32CubeMX projects generally generate these
-automatically).
+Applications must provide "stm32f4xx_hal_conf.h" — the STM32CubeMX-generated
+configuration or an edited copy of the bundled template; put its directory on
+the include path ahead of unofficial::st::hal::f4's include directory. The
+bundled library is built against the placeholder (all modules enabled); for a
+tuned build, compile the HAL sources yourself. Per-board MSP/timebase
+templates are in ST_HAL_F4_SRC_DIR (<prefix>/src).
