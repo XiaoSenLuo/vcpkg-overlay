@@ -1,6 +1,8 @@
 # The specs file is generated for the install tree and nothing is written into
 # the compiler installation, so picolibc installs like any other port.
 
+set(VCPKG_POLICY_ALLOW_RESTRICTED_HEADERS enabled)
+
 if(NOT VCPKG_CHAINLOAD_TOOLCHAIN_FILE MATCHES "arm-none-eabi")
     message(
         FATAL_ERROR

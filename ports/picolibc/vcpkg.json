@@ -1,7 +1,7 @@
 {
   "name": "picolibc",
   "version": "1.8.12",
-  "port-version": 0,
+  "port-version": 1,
   "description": "A C library designed for embedded 32-bit systems with limited memory",
   "homepage": "https://picolibc.org",
   "license": "BSD-3-Clause",
