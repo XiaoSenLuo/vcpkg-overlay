@@ -5,8 +5,8 @@
 # unofficial::st::cmsis::f4 target, which is picked up by the HAL library build
 # (st-hal-f4) and by applications. The optional with-system / with-startup
 # features compile the selected series' templates into one static library
-# (libcmsis-st-f4.a), which unofficial::st::cmsis::f4 then exports in place of the
-# header-only interface.
+# (libcmsis-st-f4.a), which unofficial::st::cmsis::f4 then exports in place of
+# the header-only interface.
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
@@ -19,102 +19,45 @@ vcpkg_from_github(
 
 # FEATURES holds the port's active features (VCPKG_MANIFEST_FEATURES is a
 # consumer-side toolchain variable and is empty in portfiles). Each series
-# feature maps to its exact ST device macro — ST keeps the package placeholder
-# 'x' lowercase (STM32F407xx, STM32F401xC, ...), so the macro names are
+# feature maps to its exact ST device macro — the placeholder 'x' keeps its
+# case in the macro names (STM32F401xC, STM32F410Rx, ...), so they are
 # spelled out instead of being derived from the feature name.
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        stm32f401xc Z_STM32F401xC
-        stm32f401xe Z_STM32F401xE
-        stm32f405xx Z_STM32F405xx
-        stm32f407xx Z_STM32F407xx
-        stm32f410cx Z_STM32F410Cx
-        stm32f410rx Z_STM32F410Rx
-        stm32f410tx Z_STM32F410Tx
-        stm32f411xe Z_STM32F411xE
-        stm32f412cx Z_STM32F412Cx
-        stm32f412rx Z_STM32F412Rx
-        stm32f412vx Z_STM32F412Vx
-        stm32f412zx Z_STM32F412Zx
-        stm32f413xx Z_STM32F413xx
-        stm32f415xx Z_STM32F415xx
-        stm32f417xx Z_STM32F417xx
-        stm32f423xx Z_STM32F423xx
-        stm32f427xx Z_STM32F427xx
-        stm32f429xx Z_STM32F429xx
-        stm32f437xx Z_STM32F437xx
-        stm32f439xx Z_STM32F439xx
-        stm32f446xx Z_STM32F446xx
-        stm32f469xx Z_STM32F469xx
-        stm32f479xx Z_STM32F479xx
-        with-startup Z_WITH_STARTUP
-        with-system Z_WITH_SYSTEM
+        stm32f401xc STM32F401xC
+        stm32f401xe STM32F401xE
+        stm32f405xx STM32F405xx
+        stm32f407xx STM32F407xx
+        stm32f410cx STM32F410Cx
+        stm32f410rx STM32F410Rx
+        stm32f410tx STM32F410Tx
+        stm32f411xe STM32F411xE
+        stm32f412cx STM32F412Cx
+        stm32f412rx STM32F412Rx
+        stm32f412vx STM32F412Vx
+        stm32f412zx STM32F412Zx
+        stm32f413xx STM32F413xx
+        stm32f415xx STM32F415xx
+        stm32f417xx STM32F417xx
+        stm32f423xx STM32F423xx
+        stm32f427xx STM32F427xx
+        stm32f429xx STM32F429xx
+        stm32f437xx STM32F437xx
+        stm32f439xx STM32F439xx
+        stm32f446xx STM32F446xx
+        stm32f469xx STM32F469xx
+        stm32f479xx STM32F479xx
+        with-startup WITH_STARTUP
+        with-system WITH_SYSTEM
 )
 
-# -D<MACRO> flags for the exported unofficial::st::cmsis::f4 target; CMSIS_ST_F4_SERIES
-# (lowercase entries, = the feature names) drives st-hal-f4's per-series build
-set(Z_ST_F4_MACROS
-    STM32F401xC
-    STM32F401xE
-    STM32F405xx
-    STM32F407xx
-    STM32F410Cx
-    STM32F410Rx
-    STM32F410Tx
-    STM32F411xE
-    STM32F412Cx
-    STM32F412Rx
-    STM32F412Vx
-    STM32F412Zx
-    STM32F413xx
-    STM32F415xx
-    STM32F417xx
-    STM32F423xx
-    STM32F427xx
-    STM32F429xx
-    STM32F437xx
-    STM32F439xx
-    STM32F446xx
-    STM32F469xx
-    STM32F479xx
-)
-set(SERIES_DEFINES "")
-set(SERIES_LIST "")
-foreach(_macro IN LISTS Z_ST_F4_MACROS)
-    if(Z_${_macro})
-        string(APPEND SERIES_DEFINES " -D${_macro}")
-        string(TOLOWER "${_macro}" _f)
-        list(APPEND SERIES_LIST "${_f}")
-    endif()
-endforeach()
-unset(Z_ST_F4_MACROS)
-unset(_macro)
-unset(_f)
+# options for the with-system/with-startup library build: feature switches
+# and the core selection (ARM_NONE_EABI_* are cache variables defined by
+# arm-none-eabi-config.cmake, which the triplet includes)
+set(ST_CMSIS_OPTIONS "${FEATURE_OPTIONS}")
 
-# options for the with-system/with-startup library build: feature switches,
-# the series macro(s), and the consumer's core selection (ARM_NONE_EABI_*
-# arrive via the triplet's VCPKG_ENV_PASSTHROUGH environment; port builds
-# never see consumer cache variables)
-set(ST_CMSIS_OPTIONS "")
-if(SERIES_DEFINES)
-    list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_SERIES_DEFINES=${SERIES_DEFINES}")
-endif()
-if(SERIES_LIST)
-    # lists cannot travel through OPTIONS (semicolons would split the
-    # argument); pass a space-joined string and separate_arguments() it in
-    # the project
-    string(JOIN " " SERIES_LIST_STR ${SERIES_LIST})
-    list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_F4_SERIES_LOWER=${SERIES_LIST_STR}")
-    unset(SERIES_LIST_STR)
-endif()
-if(Z_WITH_STARTUP)
-    list(APPEND ST_CMSIS_OPTIONS "-DWITH_STARTUP=1")
-endif()
-if(Z_WITH_SYSTEM)
-    list(APPEND ST_CMSIS_OPTIONS "-DWITH_SYSTEM=1")
-endif()
-if(DEFINED ARM_NONE_EABI_CPU AND NOT "${ARM_NONE_EABI_CPU}" STREQUAL "")
+if(DEFINED ARM_NONE_EABI_CPU AND NOT "ARM_NONE_EABI_CPU" STREQUAL "")
     list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_CPU=${ARM_NONE_EABI_CPU}")
 endif()
 if(DEFINED ARM_NONE_EABI_FPU AND NOT "${ARM_NONE_EABI_FPU}" STREQUAL "")
@@ -125,17 +68,19 @@ if(DEFINED ARM_NONE_EABI_FLOAT_ABI AND NOT "${ARM_NONE_EABI_FLOAT_ABI}" STREQUAL
 endif()
 
 file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" DESTINATION "${SOURCE_PATH}")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/cmsis-st-f4Config.cmake.in" DESTINATION "${SOURCE_PATH}/cmake")
 
 vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}" OPTIONS ${ST_CMSIS_OPTIONS})
 vcpkg_cmake_install()
-
-configure_file(
-    "${CMAKE_CURRENT_LIST_DIR}/cmsis-st-f4Config.cmake.in"
-    "${CURRENT_PACKAGES_DIR}/share/${PORT}/cmsis-st-f4Config.cmake"
-    @ONLY
-)
+vcpkg_cmake_config_fixup(PACKAGE_NAME cmsis-st-f4 CONFIG_PATH lib/cmake/cmsis-st-f4)
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
+
+# header-only build (no with-system/with-startup): no library artifact
+# exists, drop the empty lib dirs left behind by the config fixup
+if(NOT EXISTS "${CURRENT_PACKAGES_DIR}/lib/libcmsis-st-f4.a")
+    file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/lib" "${CURRENT_PACKAGES_DIR}/lib")
+endif()
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE.md")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
