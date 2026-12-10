@@ -1,9 +1,9 @@
 # ThreadX ships a complete CMakeLists.txt but has no install rules and no
 # exported package; the wrapper CMakeLists.txt in vcpkg_port/ builds the
-# upstream targets and installs them. THREADX_ARCH is inferred from the
-# consumer's ARM_NONE_EABI_CPU environment (triplet VCPKG_ENV_PASSTHROUGH);
-# ARM_NONE_EABI_FPU does not select a different port directory — it only
-# rides along in the toolchain flags.
+# upstream targets and installs them. THREADX_ARCH is inferred from
+# ARM_NONE_EABI_CPU (a cache variable defined by arm-none-eabi-config.cmake,
+# which the triplet includes); ARM_NONE_EABI_FPU does not select a different
+# port directory — it only rides along in the toolchain flags.
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
@@ -63,10 +63,7 @@ set(_tx_arch_map
 set(THREADX_ARCH "")
 
 if(NOT DEFINED ARM_NONE_EABI_CPU OR "${ARM_NONE_EABI_CPU}" STREQUAL "")
-    message(
-        FATAL_ERROR
-        "threadx needs ARM_NONE_EABI_CPU in the environment (triplet VCPKG_ENV_PASSTHROUGH) to infer THREADX_ARCH"
-    )
+    message(FATAL_ERROR "threadx needs the ARM_NONE_EABI_CPU triplet variable to infer THREADX_ARCH")
 endif()
 
 foreach(_pair IN LISTS _tx_arch_map)
@@ -150,7 +147,11 @@ endif()
 
 # generate tx_user.h from the feature variables; upstream copies TX_USER_FILE
 # verbatim into its include path, so hand it the configured file
-configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
+if(DEFINED TX_CUSTOM_USER_FILE AND EXISTS "${TX_CUSTOM_USER_FILE}")
+    file(COPY_FILE "${TX_CUSTOM_USER_FILE}" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
+else()
+    configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
+endif()
 
 if(THREADX_SMP)
     set(THREADX_PORT_DIR "ports_smp/${THREADX_ARCH}_smp")
