@@ -32,13 +32,11 @@ set(_st_g0_series
 
 set(_st_startup_device "")
 set(_st_define_device "")
-set(_st_series_lower "")
 foreach(device IN LISTS _st_g0_series)
     if(DEFINED ${device} AND ${device})
         # startup file must be only one, because there is only one enter point in ld file
         string(TOLOWER "${device}" _st_startup_device)
         list(APPEND _st_define_device "${device}")
-        list(APPEND _st_series_lower "${_st_startup_device}")
     endif()
 endforeach()
 
@@ -126,10 +124,6 @@ install(
     NAMESPACE unofficial::st::
     DESTINATION "${_st_g0_cmakedir}"
 )
-
-# @ST_G0_SERIES@ substitutes the semicolon-joined list, which the config
-# file re-reads as a proper CMake list
-set(ST_G0_SERIES "${_st_series_lower}")
 
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/${PROJECT_NAME}Config.cmake.in"
