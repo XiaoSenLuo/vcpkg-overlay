@@ -96,7 +96,7 @@ unset(_f)
 # the series macro(s), and the consumer's core selection (ARM_NONE_EABI_*
 # arrive via the triplet's VCPKG_ENV_PASSTHROUGH environment; port builds
 # never see consumer cache variables)
-set(ST_CMSIS_OPTIONS ${FEATURE_OPTIONS})
+set(ST_CMSIS_OPTIONS "")
 if(SERIES_DEFINES)
     list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_SERIES_DEFINES=${SERIES_DEFINES}")
 endif()
@@ -107,6 +107,12 @@ if(SERIES_LIST)
     string(JOIN " " SERIES_LIST_STR ${SERIES_LIST})
     list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_F4_SERIES_LOWER=${SERIES_LIST_STR}")
     unset(SERIES_LIST_STR)
+endif()
+if(Z_WITH_STARTUP)
+    list(APPEND ST_CMSIS_OPTIONS "-DWITH_STARTUP=1")
+endif()
+if(Z_WITH_SYSTEM)
+    list(APPEND ST_CMSIS_OPTIONS "-DWITH_SYSTEM=1")
 endif()
 if(DEFINED ARM_NONE_EABI_CPU AND NOT "${ARM_NONE_EABI_CPU}" STREQUAL "")
     list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_CPU=${ARM_NONE_EABI_CPU}")
@@ -128,6 +134,8 @@ configure_file(
     "${CURRENT_PACKAGES_DIR}/share/${PORT}/cmsis-st-f4Config.cmake"
     @ONLY
 )
+
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE.md")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

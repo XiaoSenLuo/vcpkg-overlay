@@ -1,7 +1,7 @@
 {
   "name": "cmsis-st-f4",
   "version": "2.6.12",
-  "port-version": 0,
+  "port-version": 1,
   "description": "ST STM32F4 Series CMSIS Device: device headers, system and startup templates",
   "homepage": "https://github.com/STMicroelectronics/cmsis_device_f4",
   "license": "Apache-2.0",
