@@ -24,7 +24,7 @@ file(
 
 # the consumer's core selection travels through the environment (triplet
 # VCPKG_ENV_PASSTHROUGH); port builds never see consumer cache variables
-set(ST_HAL_CPU_OPTIONS "")
+set(ST_HAL_CPU_OPTIONS "-DUSE_FULL_LL_DRIVER=1;-DUSE_HAL_DRIVER=1")
 if(DEFINED ARM_NONE_EABI_CPU AND NOT "${ARM_NONE_EABI_CPU}" STREQUAL "")
     list(APPEND ST_HAL_CPU_OPTIONS "-DST_HAL_CPU=${ARM_NONE_EABI_CPU}")
 endif()
@@ -38,6 +38,7 @@ endif()
 vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}" OPTIONS ${ST_HAL_CPU_OPTIONS})
 vcpkg_cmake_install()
 
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE.md")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/st-hal-f4Config.cmake" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

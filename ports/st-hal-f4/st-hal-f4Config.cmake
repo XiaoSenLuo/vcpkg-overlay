@@ -31,6 +31,7 @@ if(_st_hal_libs AND NOT TARGET unofficial::st::hal::f4)
             INTERFACE_INCLUDE_DIRECTORIES "${STM32HAL_F4_PREFIX}/include"
             INTERFACE_LINK_LIBRARIES "unofficial::st::cmsis::f4"
     )
+    target_compile_definitions(unofficial::st::hal::f4 INTERFACE USE_FULL_LL_DRIVER USE_HAL_DRIVER)
 endif()
 unset(_st_hal_libs)
 unset(_st_hal_lib_count)
