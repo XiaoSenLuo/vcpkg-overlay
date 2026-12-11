@@ -1,0 +1,13 @@
+cmsis-st-g4 provides the STM32G4 CMSIS device headers and an optional compiled
+system/startup library:
+
+    find_package(cmsis-st-g4 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::g4)
+
+Select the series with a matching port feature (stm32g474xx, stm32g431xx,
+...); it is forwarded as the device macro (e.g. STM32G474xx) on the target.
+The with-system / with-startup features compile system_stm32g4xx.c and the
+selected series' startup file into the static library the target then is
+(force the startup object into the link with -Wl,-u,Reset_Handler). Without
+them the target is header-only and the template sources are installed for
+consumer-side builds via CMSIS_STM32G4_SRC_DIR.

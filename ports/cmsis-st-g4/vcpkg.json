@@ -1,0 +1,67 @@
+{
+  "name": "cmsis-st-g4",
+  "version": "1.2.6",
+  "port-version": 0,
+  "description": "ST STM32G4 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis-device-g4",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "stm32g411xb": {
+      "description": "STM32G411xB devices"
+    },
+    "stm32g411xc": {
+      "description": "STM32G411xC devices"
+    },
+    "stm32g414xx": {
+      "description": "STM32G414xx devices"
+    },
+    "stm32g431xx": {
+      "description": "STM32G431xx devices"
+    },
+    "stm32g441xx": {
+      "description": "STM32G441xx devices"
+    },
+    "stm32g471xx": {
+      "description": "STM32G471xx devices"
+    },
+    "stm32g473xx": {
+      "description": "STM32G473xx devices"
+    },
+    "stm32g483xx": {
+      "description": "STM32G483xx devices"
+    },
+    "stm32g474xx": {
+      "description": "STM32G474xx devices"
+    },
+    "stm32g484xx": {
+      "description": "STM32G484xx devices"
+    },
+    "stm32g491xx": {
+      "description": "STM32G491xx devices"
+    },
+    "stm32g4a1xx": {
+      "description": "STM32G4A1xx devices"
+    },
+    "stm32gbk1cb": {
+      "description": "STM32GBK1CB devices"
+    },
+    "with-startup": {
+      "description": "Compile the selected series' startup file(s) into the single static library (unofficial::st::cmsis::g4)"
+    },
+    "with-system": {
+      "description": "Compile system_stm32g4xx.c into the single static library (unofficial::st::cmsis::g4)"
+    }
+  }
+}
