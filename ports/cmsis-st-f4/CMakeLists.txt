@@ -63,7 +63,13 @@ if((WITH_SYSTEM OR WITH_STARTUP) AND NOT _st_define_device)
     )
 endif()
 
-set(_st_cmsis_cpu_flags "")
+set(_st_cmsis_cpu_flags
+    -mcpu=cortex-m4
+    -mfpu=fpv4-sp-d16
+    -mfloat-abi=hard
+    -mthumb
+    -mthumb-interwork
+)
 if(CMSIS_ST_CPU)
     list(APPEND _st_cmsis_cpu_flags "-mcpu=${CMSIS_ST_CPU}")
 endif()
@@ -90,7 +96,7 @@ if(WITH_SYSTEM OR WITH_STARTUP)
     )
     target_compile_definitions(cmsis-st-f4 PUBLIC ${_st_define_device})
     target_link_libraries(cmsis-st-f4 PUBLIC unofficial::cmsis-6::core)
-    target_compile_options(cmsis-st-f4 PRIVATE ${_st_cmsis_cpu_flags} "-mthumb")
+    target_compile_options(cmsis-st-f4 PRIVATE ${_st_cmsis_cpu_flags})
 else()
     add_library(cmsis-st-f4 INTERFACE)
     target_include_directories(
