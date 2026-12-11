@@ -1,0 +1,25 @@
+{
+  "name": "st-hal-g4",
+  "version": "1.2.7",
+  "port-version": 0,
+  "description": "ST STM32G4 Series HAL Drivers: peripheral abstraction layer sources and headers",
+  "homepage": "https://github.com/STMicroelectronics/stm32g4xx_hal_driver",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-st-g4",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "assert": {
+      "description": "Enable full assert"
+    }
+  }
+}
