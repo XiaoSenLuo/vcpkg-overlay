@@ -1,23 +1,12 @@
-st-hal-g0 provides the STM32G0 HAL as a single static library, plus the CMSIS
-device headers (via its cmsis-st-g0 dependency). Select the series with a
-cmsis-st-g0 feature in the consumer manifest:
+st-hal-g0 provides the STM32G0 HAL as one static library (CMSIS device
+headers via its cmsis-st-g0 dependency):
 
-    "dependencies": [
-        { "name": "cmsis-st-g0", "features": [ "stm32g071xx" ] },
-        "st-hal-g0"
-    ]
-
+    { "name": "cmsis-st-g0", "features": [ "stm32g071xx" ] },
     find_package(st-hal-g0 CONFIG REQUIRED)
     target_link_libraries(app PRIVATE unofficial::st::hal::g0)
 
-The series feature supplies the series macro (STM32G071xx) through
-unofficial::st::cmsis::g0 — no manual definition is needed, and several
-series features may coexist. USE_HAL_DRIVER / USE_FULL_LL_DRIVER are
-attached to the target.
-
-Applications must provide "stm32g0xx_hal_conf.h" — the STM32CubeMX-generated
-configuration or an edited copy of the bundled template; put its directory on
-the include path ahead of unofficial::st::hal::g0's include directory. The
-bundled library is built against the placeholder (all modules enabled); for a
-tuned build, compile the HAL sources yourself. Per-board MSP/timebase
-templates are in ST_HAL_G0_SRC_DIR (<prefix>/src).
+The series feature supplies the series macro (STM32G071xx) — no manual
+definition needed; several series features may coexist. USE_HAL_DRIVER /
+USE_FULL_LL_DRIVER and the CMSIS device headers all ride on the target.
+Provide your own stm32g0xx_hal_conf.h (STM32CubeMX output or an edited
+template copy) ahead of its include path.
