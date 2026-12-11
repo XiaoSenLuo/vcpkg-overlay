@@ -25,6 +25,18 @@
 /* irq_ctrl_gic.c treats interrupt numbers as plain line numbers */
 typedef int32_t IRQn_Type;
 
+/* M-profile: core_cmXX.h errors out when the compiler emits FPU instructions
+ * (hard/softfp float ABI defines __ARM_FP) while the device header claims no
+ * FPU. This wrapper is not a real device header; mirror the toolchain's
+ * capability so the validation passes. */
+#ifndef __FPU_PRESENT
+#if defined(__ARM_FP) && (__ARM_FP != 0)
+#define __FPU_PRESENT    1
+#else
+#define __FPU_PRESENT    0
+#endif
+#endif
+
 /* compile-time fallback so the core_cmXX.h headers parse without a real
  * device header; the chip's true value belongs in the device header */
 #ifndef __NVIC_PRIO_BITS
