@@ -1,9 +1,3 @@
-# Optional: narrow the picolibc multilib build. Both are CMake lists of
-# multilib directory names as printed by "arm-none-eabi-gcc --print-multi-lib";
-# exclude matches substrings. Examples:
-# set(VCPKG_PICOLIBC_MULTILIB_LIST "thumb/v7e-m/nofp;thumb/v7e-m+fp/hard")
-# set(VCPKG_PICOLIBC_MULTILIB_EXCLUDE "v7-a")
-set(VCPKG_PICOLIBC_MULTILIB_LIST ".,thumb/v6-m/nofp")
 
 set(ARM_NONE_EABI_CPU "cortex-m0plus" CACHE STRING "Target core, passed as -mcpu (for example cortex-m4)")
 set(ARM_NONE_EABI_FPU "auto" CACHE STRING "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)")

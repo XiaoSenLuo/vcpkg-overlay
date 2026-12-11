@@ -24,17 +24,19 @@ if(NOT DEFINED VCPKG_CHAINLOAD_TOOLCHAIN_FILE)
 endif()
 list(APPEND VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.cmake")
 
-# Optional: narrow the picolibc multilib build. Both are CMake lists of
-# multilib directory names as printed by "arm-none-eabi-gcc --print-multi-lib";
-# exclude matches substrings. Examples:
-# set(VCPKG_PICOLIBC_MULTILIB_LIST "thumb/v7e-m/nofp;thumb/v7e-m+fp/hard")
-# set(VCPKG_PICOLIBC_MULTILIB_EXCLUDE "v7-a")
-
 # Nothing can be linked against a C library before picolibc is built, so meson
 # must not sanity-check the compiler by linking a test program.
 if(NOT DEFINED VCPKG_MESON_CROSS_FILE)
     set(VCPKG_MESON_CROSS_FILE "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.meson-cross.txt")
 endif()
 list(APPEND VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eabi-gcc.meson-cross.txt")
+
+# Optional: narrow the picolibc multilib build. Both are CMake lists of
+# multilib directory names as printed by "arm-none-eabi-gcc --print-multi-lib";
+# exclude matches substrings. Examples:
+# set(PICOLIBC_MULTILIB_LIST "thumb/v7e-m/nofp;thumb/v7e-m+fp/hard")
+# set(PICOLIBC_MULTILIB_EXCLUDE "v7-a")
+set(PICOLIBC_MULTILIB_LIST ".,thumb/v6-m/nofp")
+
 
 unset(_OVERLAY_DIR)
