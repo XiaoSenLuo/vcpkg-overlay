@@ -49,16 +49,13 @@ if((WITH_SYSTEM OR WITH_STARTUP) AND NOT _st_startup_device)
     )
 endif()
 
-set(_st_cmsis_cpu_flags "")
-if(CMSIS_ST_CPU)
-    list(APPEND _st_cmsis_cpu_flags "-mcpu=${CMSIS_ST_CPU}")
-endif()
-if(CMSIS_ST_FPU)
-    list(APPEND _st_cmsis_cpu_flags "-mfpu=${CMSIS_ST_FPU}")
-endif()
-if(CMSIS_ST_FLOAT_ABI)
-    list(APPEND _st_cmsis_cpu_flags "-mfloat-abi=${CMSIS_ST_FLOAT_ABI}")
-endif()
+set(_st_cmsis_cpu_flags
+        -mcpu=cortex-m0plus
+    -mfpu=auto
+    -mfloat-abi=soft
+    -mthumb
+    -mthumb-interwork
+)
 
 set(_st_cmsis_lib_srcs "")
 if(WITH_SYSTEM)
@@ -76,7 +73,7 @@ if(WITH_SYSTEM OR WITH_STARTUP)
     )
     target_compile_definitions(cmsis-st-g0 PUBLIC ${_st_define_device})
     target_link_libraries(cmsis-st-g0 PUBLIC unofficial::cmsis-6::core)
-    target_compile_options(cmsis-st-g0 PRIVATE ${_st_cmsis_cpu_flags} "-mthumb")
+    target_compile_options(cmsis-st-g0 PRIVATE ${_st_cmsis_cpu_flags})
 else()
     add_library(cmsis-st-g0 INTERFACE)
     target_include_directories(
