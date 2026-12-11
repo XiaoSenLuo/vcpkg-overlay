@@ -1,8 +1,9 @@
 # Bare-metal ARM cross toolchain built on the Arm GNU Toolchain (arm-none-eabi-*).
-# vcpkg chains it for the arm-neon-baremetal triplet; applications can use it
-# directly as CMAKE_TOOLCHAIN_FILE. The core is selected with ARM_NONE_EABI_CPU,
-# ARM_NONE_EABI_FPU and ARM_NONE_EABI_FLOAT_ABI; vcpkg leaves them unset so that
-# picolibc's multilib flags select the core instead.
+# vcpkg chains it for the arm-none-baremetal triplet; applications can use it
+# directly as CMAKE_TOOLCHAIN_FILE. The core is configured through the
+# ARM_NONE_EABI_CPU / ARM_NONE_EABI_FPU / ARM_NONE_EABI_FLOAT_ABI /
+# ARM_NONE_EABI_INSTRUCTION_SET cache variables defined in the included
+# arm-none-eabi-config.cmake (override them on the CMake command line).
 
 set(CMAKE_SYSTEM_NAME Generic CACHE STRING "")
 set(CMAKE_SYSTEM_PROCESSOR arm CACHE STRING "")

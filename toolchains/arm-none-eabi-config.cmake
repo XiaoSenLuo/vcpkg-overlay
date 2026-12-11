@@ -1,8 +1,16 @@
-set(ARM_NONE_EABI_CPU "cortex-m0plus" CACHE STRING "Target core, passed as -mcpu (for example cortex-m4)")
-set(ARM_NONE_EABI_FPU "auto" CACHE STRING "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)")
-set(ARM_NONE_EABI_FLOAT_ABI "soft" CACHE STRING "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)")
+set(ARM_NONE_EABI_CPU "$ENV{ARM_NONE_EABI_CPU}" CACHE STRING "Target core, passed as -mcpu (for example cortex-m4)")
+set(ARM_NONE_EABI_FPU
+    "$ENV{ARM_NONE_EABI_FPU}"
+    CACHE STRING
+    "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)"
+)
+set(ARM_NONE_EABI_FLOAT_ABI
+    "$ENV{ARM_NONE_EABI_FLOAT_ABI}"
+    CACHE STRING
+    "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)"
+)
 set(ARM_NONE_EABI_INSTRUCTION_SET
-    "thumb"
+    "$ENV{ARM_NONE_EABI_INSTRUCTION_SET}"
     CACHE STRING
     "Instruction set: auto (default; GCC per-profile default), thumb or arm"
 )
@@ -123,7 +131,7 @@ set(_arm_none_eabi_cpu_values
     neoverse-n2
 )
 
-if(ARM_NONE_EABI_CPU AND NOT ARM_NONE_EABI_CPU IN_LIST _arm_none_eabi_cpu_values)
+if("${ARM_NONE_EABI_CPU}" STREQUAL "" OR NOT ARM_NONE_EABI_CPU IN_LIST _arm_none_eabi_cpu_values)
     message(
         FATAL_ERROR
         "ARM_NONE_EABI_CPU '${ARM_NONE_EABI_CPU}' is invalid; valid values: ${_arm_none_eabi_cpu_values}"
