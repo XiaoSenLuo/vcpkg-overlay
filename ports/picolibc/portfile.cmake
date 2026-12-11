@@ -96,11 +96,11 @@ string(REPLACE "=OFF" "=false" FEATURE_OPTIONS "${FEATURE_OPTIONS}")
 set(OPTIONS -Dtests=false -Dspecsdir=lib)
 
 # The multilib set can be narrowed from the triplet file: set
-# VCPKG_PICOLIBC_MULTILIB_LIST and/or VCPKG_PICOLIBC_MULTILIB_EXCLUDE as CMake
+# PICOLIBC_MULTILIB_LIST and/or VCPKG_PICOLIBC_MULTILIB_EXCLUDE as CMake
 # lists of multilib directory names as printed by
 # "arm-none-eabi-gcc --print-multi-lib" (exclude matches substrings).
-if(DEFINED VCPKG_PICOLIBC_MULTILIB_LIST AND NOT VCPKG_PICOLIBC_MULTILIB_LIST STREQUAL "")
-    list(JOIN VCPKG_PICOLIBC_MULTILIB_LIST "," _multilib_list)
+if(DEFINED PICOLIBC_MULTILIB_LIST AND NOT PICOLIBC_MULTILIB_LIST STREQUAL "")
+    list(JOIN PICOLIBC_MULTILIB_LIST "," _multilib_list)
     list(APPEND OPTIONS "-Dmultilib-list=${_multilib_list}")
 endif()
 if(DEFINED VCPKG_PICOLIBC_MULTILIB_EXCLUDE AND NOT VCPKG_PICOLIBC_MULTILIB_EXCLUDE STREQUAL "")
