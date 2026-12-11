@@ -1,25 +1,12 @@
-st-hal-f4 provides the STM32F4 HAL as a single static library, plus the CMSIS
-device headers (via its cmsis-st-f4 dependency). Select the series with a
-cmsis-st-f4 feature in the consumer manifest:
+st-hal-f4 provides the STM32F4 HAL as one static library (CMSIS device
+headers via its cmsis-st-f4 dependency):
 
-    "dependencies": [
-        { "name": "cmsis-st-f4", "features": [ "stm32f407xx" ] },
-        "st-hal-f4"
-    ]
-
+    { "name": "cmsis-st-f4", "features": [ "stm32f407xx" ] },
     find_package(st-hal-f4 CONFIG REQUIRED)
     target_link_libraries(app PRIVATE unofficial::st::hal::f4)
 
-The series feature supplies the series macro (STM32F407xx) through
-unofficial::st::cmsis::f4 — no manual definition is needed. Select exactly
-one series: the device header chain picks a single device header, and a
-mixed selection can lack peripherals of the higher series (e.g. SAI on
-STM32F446 vs STM32F407 fails to compile). USE_HAL_DRIVER / USE_FULL_LL_DRIVER
-are attached to the target.
-
-Applications must provide "stm32f4xx_hal_conf.h" — the STM32CubeMX-generated
-configuration or an edited copy of the bundled template; put its directory on
-the include path ahead of unofficial::st::hal::f4's include directory. The
-bundled library is built against the placeholder (all modules enabled); for a
-tuned build, compile the HAL sources yourself. Per-board MSP/timebase
-templates are in ST_HAL_F4_SRC_DIR (<prefix>/src).
+Select exactly ONE series feature — the device header chain picks a single
+header and mixed selections can lack peripherals (e.g. SAI on F446 vs F407).
+The series macro, USE_HAL_DRIVER/USE_FULL_LL_DRIVER and the CMSIS device
+headers all ride on the target. Provide your own stm32f4xx_hal_conf.h
+(STM32CubeMX output or an edited template copy) ahead of its include path.
