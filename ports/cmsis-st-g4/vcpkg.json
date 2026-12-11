@@ -1,7 +1,7 @@
 {
   "name": "cmsis-st-g4",
   "version": "1.2.6",
-  "port-version": 0,
+  "port-version": 1,
   "description": "ST STM32G4 Series CMSIS Device: device headers, system and startup templates",
   "homepage": "https://github.com/STMicroelectronics/cmsis-device-g4",
   "license": "Apache-2.0",
@@ -57,10 +57,10 @@
     "stm32gbk1cb": {
       "description": "STM32GBK1CB devices"
     },
-    "with-startup": {
+    "startup": {
       "description": "Compile the selected series' startup file(s) into the single static library (unofficial::st::cmsis::g4)"
     },
-    "with-system": {
+    "system": {
       "description": "Compile system_stm32g4xx.c into the single static library (unofficial::st::cmsis::g4)"
     }
   }
