@@ -44,6 +44,13 @@ vcpkg_check_features(
 set(ST_CMSIS_OPTIONS "${FEATURE_OPTIONS}")
 
 if(DEFINED ARM_NONE_EABI_CPU AND NOT "ARM_NONE_EABI_CPU" STREQUAL "")
+    if(NOT "${ARM_NONE_EABI_CPU}" STREQUAL "cortex-m0plus")
+        message(
+            FATAL_ERROR
+            "ARM_NONE_EABI_CPU is ${ARM_NONE_EABI_CPU}.\n"
+            "Please configure the target to cortex-m0plus."
+        )
+    endif()
     list(APPEND ST_CMSIS_OPTIONS "-DCMSIS_ST_CPU=${ARM_NONE_EABI_CPU}")
 endif()
 if(DEFINED ARM_NONE_EABI_FPU AND NOT "${ARM_NONE_EABI_FPU}" STREQUAL "")
