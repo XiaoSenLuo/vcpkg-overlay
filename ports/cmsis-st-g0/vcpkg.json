@@ -1,7 +1,7 @@
 {
   "name": "cmsis-st-g0",
   "version": "1.4.5",
-  "port-version": 5,
+  "port-version": 6,
   "description": "ST STM32G0 Series CMSIS Device: device headers, system and startup templates",
   "homepage": "https://github.com/STMicroelectronics/cmsis_device_g0",
   "license": "Apache-2.0",
@@ -54,10 +54,10 @@
     "stm32g0c1xx": {
       "description": "STM32G0C1xx devices"
     },
-    "with-startup": {
+    "startup": {
       "description": "Compile the selected series' startup file(s) into the single static library (unofficial::st::cmsis::g0)"
     },
-    "with-system": {
+    "system": {
       "description": "Compile system_stm32g0xx.c into the single static library (unofficial::st::cmsis::g0)"
     }
   }

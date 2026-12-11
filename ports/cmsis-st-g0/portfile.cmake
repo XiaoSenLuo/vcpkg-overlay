@@ -37,8 +37,8 @@ vcpkg_check_features(
         stm32g0b0xx STM32G0B0xx
         stm32g0b1xx STM32G0B1xx
         stm32g0c1xx STM32G0C1xx
-        with-startup WITH_STARTUP
-        with-system WITH_SYSTEM
+        startup WITH_STARTUP
+        system WITH_SYSTEM
 )
 
 set(ST_CMSIS_OPTIONS "${FEATURE_OPTIONS}")
