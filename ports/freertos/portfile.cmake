@@ -175,8 +175,7 @@ endif()
 # the kernel compiles against the triplet's config when provided (mirrors
 # ST_HAL_CUSTOM_CONF_FILE); otherwise against one of the port's build-only
 # FreeRTOSConfig_<flavor>_<fpu>.h files, generated from upstream's
-# examples/template_configuration/FreeRTOSConfig.h by the overlay's
-# tmp/freertos/generate-configs.ps1:
+# examples/template_configuration/FreeRTOSConfig.h:
 #   flavor  default | mpu | secure | secure_mpu, from the mpu/secure
 #           features (secure sets configRUN_FREERTOS_SECURE_ONLY=1, mpu sets
 #           configENABLE_MPU=1)
