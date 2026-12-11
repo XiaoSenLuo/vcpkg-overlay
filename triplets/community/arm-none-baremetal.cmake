@@ -13,7 +13,7 @@ if(NOT DEFINED ENV{VCPKG_ROOT})
     message(FATAL_ERROR "not defined environment variable: VCPKG_ROOT")
 endif()
 
-cmake_path(SET _OVERLAY_DIR NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+get_filename_component(_OVERLAY_DIR "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 
 include(${_OVERLAY_DIR}/toolchains/arm-none-eabi-config.cmake)
 
