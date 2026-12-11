@@ -38,5 +38,4 @@ list(APPEND VCPKG_HASH_ADDITIONAL_FILES "${_OVERLAY_DIR}/toolchains/arm-none-eab
 # set(PICOLIBC_MULTILIB_EXCLUDE "v7-a")
 set(PICOLIBC_MULTILIB_LIST ".,thumb/v6-m/nofp")
 
-
 unset(_OVERLAY_DIR)

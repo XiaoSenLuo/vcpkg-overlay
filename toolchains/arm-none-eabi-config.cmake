@@ -1,4 +1,3 @@
-
 set(ARM_NONE_EABI_CPU "cortex-m0plus" CACHE STRING "Target core, passed as -mcpu (for example cortex-m4)")
 set(ARM_NONE_EABI_FPU "auto" CACHE STRING "Floating-point unit, passed as -mfpu (for example fpv4-sp-d16)")
 set(ARM_NONE_EABI_FLOAT_ABI "soft" CACHE STRING "Floating-point ABI, passed as -mfloat-abi (soft, softfp or hard)")
