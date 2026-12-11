@@ -1,0 +1,40 @@
+{
+  "name": "freertos",
+  "version": "11.3.3",
+  "description": "Real-time operating system kernel for embedded devices (FreeRTOS-Kernel)",
+  "homepage": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "features": {
+    "heap-1": {
+      "description": "Compile portable/MemMang/heap_1.c into the kernel library (upstream FREERTOS_HEAP). Mutually exclusive with the other heap-N features: every heap_N.c defines pvPortMalloc."
+    },
+    "heap-2": {
+      "description": "Compile portable/MemMang/heap_2.c into the kernel library (upstream FREERTOS_HEAP). Mutually exclusive with the other heap-N features: every heap_N.c defines pvPortMalloc."
+    },
+    "heap-3": {
+      "description": "Compile portable/MemMang/heap_3.c (wraps libc malloc/free) into the kernel library (upstream FREERTOS_HEAP). Mutually exclusive with the other heap-N features: every heap_N.c defines pvPortMalloc."
+    },
+    "heap-4": {
+      "description": "Compile portable/MemMang/heap_4.c into the kernel library (upstream FREERTOS_HEAP). Mutually exclusive with the other heap-N features: every heap_N.c defines pvPortMalloc."
+    },
+    "heap-5": {
+      "description": "Compile portable/MemMang/heap_5.c (application-defined heap regions) into the kernel library (upstream FREERTOS_HEAP). Mutually exclusive with the other heap-N features: every heap_N.c defines pvPortMalloc."
+    },
+    "mpu": {
+      "description": "Build the MPU-enabled kernel: the dedicated ARM_CM3_MPU (soft-float) / ARM_CM4_MPU (FPU) ports on Cortex-M3/M4, or configENABLE_MPU=1 on the Armv8-M ports. No GCC MPU port exists for Cortex-M0/M7."
+    },
+    "ntz": {
+      "description": "Explicitly pin the non-TrustZone (NTZ) port on Armv8-M cores — the default flavor; with the secure feature or on a core without TrustZone the install aborts."
+    },
+    "secure": {
+      "description": "Run the kernel on the secure side of an Armv8-M core (configRUN_FREERTOS_SECURE_ONLY=1, configENABLE_TRUSTZONE=0): selects the non_secure port directory. Armv8-M cores only; composable with mpu."
+    }
+  }
+}
