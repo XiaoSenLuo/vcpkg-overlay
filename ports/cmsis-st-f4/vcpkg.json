@@ -1,7 +1,7 @@
 {
   "name": "cmsis-st-f4",
   "version": "2.6.12",
-  "port-version": 4,
+  "port-version": 5,
   "description": "ST STM32F4 Series CMSIS Device: device headers, system and startup templates",
   "homepage": "https://github.com/STMicroelectronics/cmsis_device_f4",
   "license": "Apache-2.0",
@@ -87,10 +87,10 @@
     "stm32f479xx": {
       "description": "STM32F479xx devices"
     },
-    "with-startup": {
+    "startup": {
       "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::f4)"
     },
-    "with-system": {
+    "system": {
       "description": "Compile system_stm32f4xx.c into the single static library (unofficial::st::cmsis::f4)"
     }
   }

@@ -48,8 +48,8 @@ vcpkg_check_features(
         stm32f446xx STM32F446xx
         stm32f469xx STM32F469xx
         stm32f479xx STM32F479xx
-        with-startup WITH_STARTUP
-        with-system WITH_SYSTEM
+        startup WITH_STARTUP
+        system WITH_SYSTEM
 )
 
 # options for the with-system/with-startup library build: feature switches
