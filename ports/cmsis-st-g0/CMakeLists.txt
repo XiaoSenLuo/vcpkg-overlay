@@ -50,7 +50,7 @@ if((WITH_SYSTEM OR WITH_STARTUP) AND NOT _st_startup_device)
 endif()
 
 set(_st_cmsis_cpu_flags
-        -mcpu=cortex-m0plus
+    -mcpu=cortex-m0plus
     -mfpu=auto
     -mfloat-abi=soft
     -mthumb
